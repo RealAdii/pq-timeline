@@ -144,7 +144,7 @@
   const place = c => { const i = TOP.indexOf(c.id); return i >= 0 ? i : CRYPTO.has(c.id) ? TOP.length : TOP.length + 1; };
   const byGroup = (a, b) => place(a) - place(b) || group(a) - group(b) || a.name.localeCompare(b.name);
   const lists = {
-    chains: { rows: [...R.chains].sort(order), checked: R.checked, rules: R.statusRules, order: R.orderRule, dates: "Fully post-quantum, unless marked", green: "live now", red: "later than March 2027, or no date", title: "When does each chain go post-quantum?" },
+    chains: { rows: [...R.chains].sort(order), checked: R.checked, rules: R.statusRules, order: R.orderRule, dates: "Fully post-quantum, unless marked", green: "live now", red: "later than March 2027, or no date", title: "When does each chain go post-AI/post-quantum?" },
     infrastructure: I && { rows: [...I.items].sort(byGroup), checked: I.checked, title: "When does infrastructure go post-quantum?",
       rules: { live: "customers can use it now", in_progress: "beta, test network or partly live", planned: "announced", research: "being studied", no_public_plan: "none on its site or X" },
       green: "live", red: "later, or no official date", order: "Crypto companies first, starting with seven I chose. The rest go live first, then dated, then no date." }

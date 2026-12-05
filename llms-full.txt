@@ -19,7 +19,7 @@ When each blockchain and each piece of crypto infrastructure goes post-quantum: 
 - None of the 6 crypto exchanges tracked has post-quantum cryptography live for customers.
 - Last updated 4 December 2026.
 
-## When does each chain go post-quantum?
+## When does each chain go post-AI/post-quantum?
 
 - **Starknet**: Hash-based proofs live, PQ L1 testnet within 45 days. Fully post-quantum: Q1 2027 (L1 target). User signatures: In progress. Latest: Starknet's proofs are hash-based, and hash-based cryptography is quantum safe by default: quantum computers can't break hash functions the way they break elliptic curves. Falcon signatures are live as a demo, and standard accounts still sign with ECDSA. Full security: Q1 2027, when the new hash-based L1 is targeted. https://quantum.starkware.co/ , https://www.starknet.io/L1/ , https://starkware.co/blog/is-starknet-post-quantum-secure/ , https://www.s2morrow.xyz/
 - **Ethereum**: EF goal: 2027, full roadmap: 2029. Fully post-quantum: December 2029. User signatures: Planned. Latest: Justin Drake says "Ethereum will be PQAI in months". The Ethereum Foundation's goal is the end of 2027. Full security: December 2029 on the full roadmap. https://ethereum.org/roadmap/security/quantum-resistance/ , https://x.com/ethereumfndn/status/2128199550837948711
