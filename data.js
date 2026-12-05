@@ -23,6 +23,10 @@ window.READINESS = {
       "missing": "Q1 2027, when the new hash-based L1 is targeted.",
       "links": [
         {
+          "title": "Starknet post-quantum status and 2027 target",
+          "url": "https://quantum.starkware.co/"
+        },
+        {
           "title": "Starknet L1 plan",
           "url": "https://www.starknet.io/L1/"
         },

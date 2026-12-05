@@ -17,6 +17,7 @@ Q1 2027, when the new hash-based L1 is targeted.
 
 ## Sources
 
+- [Starknet post-quantum status and 2027 target](https://quantum.starkware.co/)
 - [Starknet L1 plan](https://www.starknet.io/L1/)
 - [Is Starknet post-quantum secure?](https://starkware.co/blog/is-starknet-post-quantum-secure/)
 - [Independent Falcon demo (s2morrow)](https://www.s2morrow.xyz/)
