@@ -21,5 +21,5 @@ No mainnet date.
 - [Polygon on X](https://x.com/0xPolygon/status/2128574733054566784)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/polygon/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/polygon/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

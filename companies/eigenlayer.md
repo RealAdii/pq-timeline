@@ -24,5 +24,5 @@ No date given
 - [EigenLayer](https://www.eigenlayer.xyz/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/eigenlayer/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/eigenlayer/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

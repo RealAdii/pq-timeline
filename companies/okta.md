@@ -24,5 +24,5 @@ No date given
 - [Two-phase PQC roadmap](https://www.okta.com/blog/product-innovation/quantum-computing-identity-security-risks/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/okta/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/okta/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -24,5 +24,5 @@ No date given
 - [What the quantum threat means](https://www.bitgo.com/resources/blog/can-quantum-computers-break-bitcoin/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/bitgo/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/bitgo/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

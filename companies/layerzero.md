@@ -24,5 +24,5 @@ The CTO describes post-quantum upgrades for Zero consensus, Atlas and the EVM, w
 - [CTO on the January target](https://x.com/ryanzarick/status/2128638404460224780)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/layerzero/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/layerzero/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

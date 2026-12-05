@@ -24,5 +24,5 @@ Post-quantum hardware and a post-quantum secure channel in 2027.
 - [Ledger on X](https://x.com/Ledger/status/2128790453776531899)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/ledger/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/ledger/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

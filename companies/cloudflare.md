@@ -24,5 +24,5 @@ Fully post-quantum in 2027.
 - [Cloudflare post-quantum cryptography docs](https://developers.cloudflare.com/ssl/post-quantum-cryptography/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/cloudflare/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/cloudflare/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

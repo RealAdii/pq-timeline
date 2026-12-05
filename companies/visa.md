@@ -24,5 +24,5 @@ No date given
 - [Quantum era stablecoin paper](https://corporate.visa.com/content/dam/VCOM/corporate/solutions/documents/preparing-stablecoins-for-quantum-era.pdf)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/visa/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/visa/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -14,7 +14,7 @@ Sources:
 
 - [Nine developers' joint statement](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166)
 
-Page: https://pqailivestatus.com/chains/bitcoin/
+Page: https://postaistatus.com/chains/bitcoin/
 
 ## Solana
 
@@ -28,8 +28,8 @@ Sources:
 
 - [Solana post-quantum plan](https://solana.com/news/solana-is-going-post-quantum)
 
-Page: https://pqailivestatus.com/chains/solana/
+Page: https://postaistatus.com/chains/solana/
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/compare/bitcoin-vs-solana/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/compare/bitcoin-vs-solana/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

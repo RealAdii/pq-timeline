@@ -24,5 +24,5 @@ Post-quantum certificates, with no date given.
 - [Akamai end-to-end post-quantum availability](https://www.akamai.com/blog/security/future-proofing-internet-akamai-achieves-end-to-end-pqc)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/akamai/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/akamai/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

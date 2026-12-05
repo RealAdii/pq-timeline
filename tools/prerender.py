@@ -9,7 +9,7 @@ so running this again on its own output is safe.
 import json, os, re, subprocess, sys, time, socket, html as H
 from datetime import date
 
-SITE = "https://pqailivestatus.com"
+SITE = "https://postaistatus.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PORT = 4399
@@ -207,7 +207,7 @@ for f in ("favicon.ico", "assets/icon-32.png", "assets/icon-192.png", "site.webm
 print(f"pages: {len(files)} files, " + ("all checks pass" if not probs else "FAILED:\n  " + "\n  ".join(probs)))
 ok = ok and not probs
 
-# --check URL: the same checks on a live host. Canonicals must name pqailivestatus.com whichever host serves them.
+# --check URL: the same checks on a live host. Canonicals must name postaistatus.com whichever host serves them.
 if len(sys.argv) > 2 and sys.argv[1] == "--check":
     import urllib.request, urllib.error
     base = sys.argv[2].rstrip("/")

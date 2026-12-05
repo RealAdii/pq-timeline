@@ -5,12 +5,51 @@
       "has": [
         {
           "type": "host",
+          "value": "www.postaistatus.com"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://postaistatus.com/$1"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "pq-timeline.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://postaistatus.com/$1"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "pqailivestatus.com"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://postaistatus.com/$1"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "www.pqailivestatus.com"
         }
       ],
       "status": 308,
       "headers": {
-        "Location": "https://pqailivestatus.com/$1"
+        "Location": "https://postaistatus.com/$1"
       }
     },
     {

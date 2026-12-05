@@ -24,5 +24,5 @@ No date given
 - [Trust Wallet on BNB Chain](https://x.com/TrustWallet/status/2128522656567734451)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/trust-wallet/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/trust-wallet/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

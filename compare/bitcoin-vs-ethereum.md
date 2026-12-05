@@ -14,7 +14,7 @@ Sources:
 
 - [Nine developers' joint statement](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166)
 
-Page: https://pqailivestatus.com/chains/bitcoin/
+Page: https://postaistatus.com/chains/bitcoin/
 
 ## Ethereum
 
@@ -30,8 +30,8 @@ Sources:
 - [Ethereum roadmap (lists 2029 for full protection)](https://ethereum.org/roadmap/security/quantum-resistance/)
 - [Ethereum Foundation on X, 2 Dec 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
-Page: https://pqailivestatus.com/chains/ethereum/
+Page: https://postaistatus.com/chains/ethereum/
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/compare/bitcoin-vs-ethereum/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/compare/bitcoin-vs-ethereum/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

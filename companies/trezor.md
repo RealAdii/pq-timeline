@@ -24,5 +24,5 @@ No date given
 - [Safe 7 quantum choices](https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/trezor/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/trezor/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -13,7 +13,7 @@ import html as H, json, os, re
 from html.parser import HTMLParser
 from datetime import date
 
-SITE = "https://pqailivestatus.com"
+SITE = "https://postaistatus.com"
 LABEL = {"live": "Signing live", "in_progress": "In progress", "planned": "Planned", "research": "Research",
          "no_public_plan": "No plan found", "not_established": "Not established"}
 # Plain words for each chain status, taken from statusRules in data.js

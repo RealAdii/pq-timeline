@@ -17,4 +17,4 @@ User-agent: Bingbot
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://pqailivestatus.com/sitemap.xml
+Sitemap: https://postaistatus.com/sitemap.xml

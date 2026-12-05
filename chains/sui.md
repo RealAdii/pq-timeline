@@ -21,5 +21,5 @@ Validator signatures have no plan.
 - [Sui on X](https://x.com/SuiNetwork/status/2128493434516210163)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/sui/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/sui/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

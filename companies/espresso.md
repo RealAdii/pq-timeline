@@ -24,5 +24,5 @@ Post-quantum consensus on mainnet in Q1 2027.
 - [Who runs Espresso](https://www.espressosys.com/faq)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/espresso/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/espresso/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -24,5 +24,5 @@ Full post-quantum readiness by 2029; some physical parts may take longer.
 - [Post-quantum TLS on Google Cloud load balancers](https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/google-cloud/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/google-cloud/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

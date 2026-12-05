@@ -24,5 +24,5 @@ Move validators to post-quantum signatures on the timeline Ethereum sets.
 - [GOOSE-4: Lido DAO goals for 2027](https://research.lido.fi/t/goose-4-lido-dao-goals-for-2027/12236)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/lido/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/lido/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

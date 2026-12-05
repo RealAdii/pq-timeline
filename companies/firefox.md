@@ -24,5 +24,5 @@ No date given
 - [Post-quantum key agreement policy](https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/firefox/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/firefox/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

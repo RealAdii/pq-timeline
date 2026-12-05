@@ -24,5 +24,5 @@ Post-quantum transaction signing, with no date given.
 - [Arc mainnet launch](https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/circle/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/circle/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

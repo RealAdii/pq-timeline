@@ -24,5 +24,5 @@ More services and post-quantum wallet signing, with no date given.
 - [Alchemy on X](https://x.com/Alchemy/status/2123445042195099873)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/alchemy/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/alchemy/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

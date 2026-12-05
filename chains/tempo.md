@@ -21,5 +21,5 @@ Q1 2027.
 - [Tempo on X](https://x.com/tempo/status/2128644104443789496)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/tempo/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/tempo/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

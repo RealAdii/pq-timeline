@@ -24,5 +24,5 @@ A new version based on standard hashes, with no date given.
 - [VEIL](https://blog.succinct.xyz/veil/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/succinct/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/succinct/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

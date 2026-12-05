@@ -21,5 +21,5 @@ No proposal or date for any layer.
 - [Avalanche on X](https://x.com/avax/status/2128528401921355813)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/avalanche/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/avalanche/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

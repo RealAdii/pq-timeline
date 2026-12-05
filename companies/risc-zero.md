@@ -24,5 +24,5 @@ No date given
 - [Verifier contracts](https://dev.risczero.com/api/blockchain-integration/contracts/verifier)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/risc-zero/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/risc-zero/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

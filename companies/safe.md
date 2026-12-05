@@ -24,5 +24,5 @@ No date given
 - [ERC-4337 and future authentication](https://docs.safe.global/advanced/erc-4337/overview)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/safe/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/safe/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

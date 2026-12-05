@@ -28,7 +28,7 @@ function draw(s) {
   document.getElementById("card").innerHTML =
     (logos ? `<div class="logos${s.logos.length > 2 ? " many" : ""}">${logos}</div>` : `<div class="bar"></div>`) +
     `<h1>${esc(s.title)}</h1><p class="t">${esc(s.text)}</p>` +
-    `<div class="foot"><img src="/assets/computer.png" alt="">pqailivestatus.com<span class="tag">Post-quantum readiness tracker</span></div>`;
+    `<div class="foot"><img src="/assets/computer.png" alt="">postaistatus.com<span class="tag">Post-quantum readiness tracker</span></div>`;
   const imgs = [...document.images].map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; }));
   return Promise.all([document.fonts.ready, ...imgs]).then(() => document.fonts.check("66px Newsreader") ? "ok" : "nofont");
 }

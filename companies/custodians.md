@@ -11,7 +11,7 @@ Stored client keys and internal connections use post-quantum cryptography; clien
 - [Post-quantum preparedness strategy](https://www.anchorage.com/press-room/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy)
 - [Anchorage on X](https://x.com/Anchorage/status/2128507591651152366)
 
-Page: https://pqailivestatus.com/companies/anchorage/
+Page: https://postaistatus.com/companies/anchorage/
 
 ## BitGo
 
@@ -22,7 +22,7 @@ Clients can check how exposed their Bitcoin is; post-quantum signing is still be
 - [Quantum-risk tools for Bitcoin wallets](https://www.bitgo.com/resources/blog/bitgo-adds-new-quantum-risk-management-capabilities-for-bitcoin-wallets/)
 - [What the quantum threat means](https://www.bitgo.com/resources/blog/can-quantum-computers-break-bitcoin/)
 
-Page: https://pqailivestatus.com/companies/bitgo/
+Page: https://postaistatus.com/companies/bitgo/
 
 ## Fireblocks
 
@@ -33,7 +33,7 @@ Post-quantum key exchange and signing are being built; neither is part of the pl
 - [Fireblocks on the NSA guidance](https://www.fireblocks.com/blog/nsa-post-quantum-guidance)
 - [Post-Quantum Bitcoin](https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch)
 
-Page: https://pqailivestatus.com/companies/fireblocks/
+Page: https://postaistatus.com/companies/fireblocks/
 
 ## Coinbase
 
@@ -44,8 +44,8 @@ Coinbase is building post-quantum signing for the assets it holds; customers can
 - [What Coinbase is doing to prepare](https://www.coinbase.com/blog/what-coinbase-is-doing-to-prepare-for-post-quantum-cryptography)
 - [Coinbase on X, 3 December 2026](https://x.com/coinbase/status/2128549192666693724)
 
-Page: https://pqailivestatus.com/companies/coinbase/
+Page: https://postaistatus.com/companies/coinbase/
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/custodians/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/custodians/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

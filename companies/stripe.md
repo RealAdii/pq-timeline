@@ -23,5 +23,5 @@ Post-quantum key exchange on the dashboard and API by 31 December 2026.
 - [Stripe on post-quantum cryptography](https://stripe.com/blog/pqc)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/stripe/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/stripe/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

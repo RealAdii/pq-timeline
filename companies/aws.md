@@ -24,5 +24,5 @@ Post-quantum session checks, with no date given.
 - [AWS post-quantum confidentiality readiness](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/aws/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/aws/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

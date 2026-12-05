@@ -2,8 +2,8 @@
 
 When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live, the official target dates, and a source for every row.
 
-- Website: https://pqailivestatus.com/
-- Data as JSON: https://pqailivestatus.com/data.json
+- Website: https://postaistatus.com/
+- Data as JSON: https://postaistatus.com/data.json
 - Checked: 2026-12-04
 - A personal project by Adithya (https://x.com/adiihq). Corrections: DM on X.
 - Colours on the site: green means live now or officially targeted by the end of March 2027, red means later or no date.

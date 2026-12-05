@@ -24,5 +24,5 @@ No date given
 - [ML-DSA passkeys](https://1password.com/blog/post-quantum-passkeys)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/1password/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/1password/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -16,7 +16,7 @@ Sources:
 - [Ethereum roadmap (lists 2029 for full protection)](https://ethereum.org/roadmap/security/quantum-resistance/)
 - [Ethereum Foundation on X, 2 Dec 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
-Page: https://pqailivestatus.com/chains/ethereum/
+Page: https://postaistatus.com/chains/ethereum/
 
 ## Solana
 
@@ -30,8 +30,8 @@ Sources:
 
 - [Solana post-quantum plan](https://solana.com/news/solana-is-going-post-quantum)
 
-Page: https://pqailivestatus.com/chains/solana/
+Page: https://postaistatus.com/chains/solana/
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/compare/ethereum-vs-solana/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/compare/ethereum-vs-solana/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

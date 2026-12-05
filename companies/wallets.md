@@ -11,7 +11,7 @@ Safe 7 uses post-quantum signatures, alongside classical ones, to check its own 
 - [What quantum-ready means](https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean)
 - [Safe 7 quantum choices](https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness)
 
-Page: https://pqailivestatus.com/companies/trezor/
+Page: https://postaistatus.com/companies/trezor/
 
 ## Ledger
 
@@ -22,7 +22,7 @@ Developers can try experimental post-quantum tools; normal transactions are not 
 - [What Ledger is doing on post-quantum cryptography](https://www.ledger.com/blog-preparing-post-quantum-cryptography)
 - [Ledger on X](https://x.com/Ledger/status/2128790453776531899)
 
-Page: https://pqailivestatus.com/companies/ledger/
+Page: https://postaistatus.com/companies/ledger/
 
 ## MetaMask
 
@@ -32,7 +32,7 @@ MetaMask is reviewing its cryptography and preparing updates; nothing has shippe
 
 - [MetaMask on X](https://x.com/MetaMask/status/2128559051202277696)
 
-Page: https://pqailivestatus.com/companies/metamask/
+Page: https://postaistatus.com/companies/metamask/
 
 ## OKX
 
@@ -43,7 +43,7 @@ OKX says it is preparing its systems; nothing is available to customers yet.
 - [OKX on X, 3 December 2026](https://x.com/okx/status/2128482595793228191)
 - [OKX founder on X, 3 December 2026](https://x.com/star_okx/status/2128445307180790004)
 
-Page: https://pqailivestatus.com/companies/okx/
+Page: https://postaistatus.com/companies/okx/
 
 ## Safe
 
@@ -54,7 +54,7 @@ Safe says preparation is underway; it has not shipped post-quantum signatures.
 - [Safe at Devcon 8](https://safe.global/blog/defending-ethereum-safe-at-devcon-8-in-mumbai)
 - [ERC-4337 and future authentication](https://docs.safe.global/advanced/erc-4337/overview)
 
-Page: https://pqailivestatus.com/companies/safe/
+Page: https://postaistatus.com/companies/safe/
 
 ## Trust Wallet
 
@@ -65,7 +65,7 @@ Trust Wallet says it is working with Solana and BNB Chain on their post-quantum 
 - [Trust Wallet on Solana](https://x.com/TrustWallet/status/2128787890045915385)
 - [Trust Wallet on BNB Chain](https://x.com/TrustWallet/status/2128522656567734451)
 
-Page: https://pqailivestatus.com/companies/trust-wallet/
+Page: https://postaistatus.com/companies/trust-wallet/
 
 ## Turnkey
 
@@ -76,7 +76,7 @@ Turnkey signs with elliptic curves because the networks it supports require them
 - [How Turnkey is preparing](https://www.turnkey.com/blog/quantum-computing-bitcoin-security)
 - [What Turnkey is](https://www.turnkey.com/what-is-turnkey)
 
-Page: https://pqailivestatus.com/companies/turnkey/
+Page: https://postaistatus.com/companies/turnkey/
 
 ## Phantom
 
@@ -87,7 +87,7 @@ No post-quantum plan was found on its website or X account.
 - [Security tips for Phantom users](https://help.phantom.com/articles/13515761228051)
 - [Phantom terms](https://phantom.com/terms)
 
-Page: https://pqailivestatus.com/companies/no-public-plan/#phantom
+Page: https://postaistatus.com/companies/no-public-plan/#phantom
 
 ## Ready
 
@@ -97,8 +97,8 @@ No post-quantum plan was found on its website or X account.
 
 - [Ready X](https://www.ready.co/ready-x)
 
-Page: https://pqailivestatus.com/companies/no-public-plan/#ready
+Page: https://postaistatus.com/companies/no-public-plan/#ready
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/wallets/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/wallets/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

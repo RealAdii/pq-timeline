@@ -21,5 +21,5 @@ No mainnet date.
 - [BEP-736 draft precompiles](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/bnb/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/bnb/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

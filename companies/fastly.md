@@ -24,5 +24,5 @@ Post-quantum certificates, with no date given.
 - [Fastly on X](https://x.com/fastly/status/2128622159408828578)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/fastly/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/fastly/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

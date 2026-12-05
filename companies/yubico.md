@@ -24,5 +24,5 @@ No date given
 - [Yubico on X](https://x.com/Yubico/status/2118072051978158099)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/yubico/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/yubico/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

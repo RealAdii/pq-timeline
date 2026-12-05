@@ -24,5 +24,5 @@ Post-quantum signing as networks add it, with no date given.
 - [What Turnkey is](https://www.turnkey.com/what-is-turnkey)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/turnkey/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/turnkey/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

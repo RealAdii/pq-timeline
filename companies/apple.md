@@ -24,5 +24,5 @@ No date given
 - [Quantum-secure encryption in TLS](https://support.apple.com/en-us/122756)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/apple/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/apple/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

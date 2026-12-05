@@ -21,5 +21,5 @@ Accounts are undated, and validator keys have no plan.
 - [Celestia on X](https://x.com/celestia/status/2128866970636624084)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/celestia/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/celestia/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

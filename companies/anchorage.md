@@ -24,5 +24,5 @@ Post-quantum signing when networks support it, with no date given.
 - [Anchorage on X](https://x.com/Anchorage/status/2128507591651152366)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/anchorage/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/anchorage/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

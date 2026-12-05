@@ -21,5 +21,5 @@ Second half of 2027.
 - [Stacks on X](https://x.com/Stacks/status/2128647489397920221)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/chains/stacks/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/chains/stacks/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

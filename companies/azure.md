@@ -24,5 +24,5 @@ Products and services moved to post-quantum cryptography by 2029.
 - [Microsoft quantum-safe timeline](https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/azure/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/azure/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

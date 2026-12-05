@@ -24,5 +24,5 @@ No date given
 - [Luna 8 product page](https://cpl.thalesgroup.com/encryption/hardware-security-modules/network-hsms)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/thales/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/thales/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

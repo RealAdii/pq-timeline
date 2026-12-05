@@ -24,5 +24,5 @@ Core systems moved to post-quantum cryptography by 2029.
 - [PQC product documentation](https://docs.digicert.com/en/platform-overview/understand-the-digicert-one-platform/digicert-solutions-for-post-quantum-computing.html)
 
 Last updated: 2026-12-04
-Page: https://pqailivestatus.com/companies/digicert/
-From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
+Page: https://postaistatus.com/companies/digicert/
+From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).
