@@ -1,0 +1,5 @@
+# Everyone, people and agents, is welcome to read and cite this.
+User-agent: *
+Allow: /
+
+Sitemap: https://pqailivestatus.com/sitemap.xml

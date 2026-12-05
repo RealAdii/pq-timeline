@@ -1,0 +1,13 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "header", "key": "accept", "value": "(?=.*text/markdown).*" }], "destination": "/index.md" }
+  ],
+  "headers": [
+    { "source": "/", "headers": [
+      { "key": "Link", "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </data.json>; rel=\"alternate\"; type=\"application/json\"" },
+      { "key": "Vary", "value": "Accept" } ] },
+    { "source": "/(.*)\\.md", "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }] },
+    { "source": "/(llms|llms-full)\\.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+  ]
+}

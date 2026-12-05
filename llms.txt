@@ -1,0 +1,14 @@
+# Post-quantum readiness tracker
+
+> When 18 blockchains and 53 infrastructure companies go post-quantum: what is live today, the official target dates, and sources. Checked 2026-12-04. A personal project by Adithya (https://x.com/adiihq).
+
+Every row has a status, a date and at least one source link. Dates are the ones each project or company has published; no date means none was found.
+
+## Data
+- [Everything as Markdown](https://pqailivestatus.com/index.md): both lists in full, with sources
+- [Everything as JSON](https://pqailivestatus.com/data.json): the raw data behind the page
+- [Full text for LLMs](https://pqailivestatus.com/llms-full.txt): same as index.md
+
+## Lists
+- [Chains](https://pqailivestatus.com/#chains): Starknet, Ethereum, Bitcoin, Zcash, Solana, NEAR, Tempo, Stacks, XRP Ledger, Zama, Avalanche, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon, Sui
+- [Infrastructure](https://pqailivestatus.com/#infrastructure): Binance, BitGo, Bybit, Chainlink, Circle, Coinbase, EigenLayer, Trezor, Espresso, Ledger, Alchemy, Anchorage Digital, Fireblocks, Infura, Kraken, LayerZero, Lido, MetaMask, OKX, OpenZeppelin, Phantom, QuickNode, Ready, RISC Zero, Safe, Succinct, Tether, Trust Wallet, Turnkey, Upbit, Wormhole, 1Password, Akamai, Apple, AWS, Cloudflare, Fastly, Google Chrome and Android, Google Cloud, Microsoft Azure, Mozilla Firefox, OpenSSH, Signal, Thales, DigiCert, Let's Encrypt, Stripe, Mastercard, Okta, Swift, Visa, WhatsApp, Yubico

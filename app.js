@@ -145,9 +145,9 @@
     if (!list) continue;
     const panel = document.getElementById(id), at = q => panel.querySelector(q);
     at(".years").replaceWith(years(list.dates));
-    at(".rows").append(...list.rows.map(c => row(c, list.checked)));
+    at(".rows").replaceChildren(...list.rows.map(c => row(c, list.checked)));
     at(".order").textContent = list.order;
-    at(".rules").append(...Object.entries(list.rules).filter(([k]) => list.rows.some(c => c.status === k))
+    at(".rules").replaceChildren(...Object.entries(list.rules).filter(([k]) => list.rows.some(c => c.status === k))
       .map(([k, v]) => el("span", "", status(list.rows[0], k), " " + v)),
       el("span", "", el("span", "key yes", "Green date"), " " + list.green + ", or officially targeted by the end of March 2027"),
       el("span", "", el("span", "key no", "Red date"), " " + list.red),
@@ -193,10 +193,11 @@
   if (I) { document.querySelector(".tabs").hidden = false; fromAddress(); addEventListener("hashchange", fromAddress); }
 
   // copy.md: the open list as Markdown, with sources
-  const md = () => ["# " + lists[open].title, "",
-    ...lists[open].rows.map(c => `- **${c.name}**: ${c.headline}. ${c.control ? "Date" : "Fully post-quantum"}: ${date(c)}. ${c.control ? "Status" : "User signatures"}: ${label(c, c.status)}. ${c.control ? `Covers: ${sentence(c.protects)}. ` : ""}${c.control ? "Now" : "Latest"}: ${c.now} ${c.next ? `Next: ${c.next}${c.next.endsWith(".") ? "" : "."} ` : ""}${c.missing ? `Full security: ${c.missing} ` : ""}${c.control ? `Who can stop it: ${sentence(c.control)}. ` : ""}${c.links.map(l => l.url).join(" , ")}`), "",
-    ...(open === "infrastructure" ? ["My view: " + document.querySelector(".view p").textContent, ""] : []),
-    document.querySelector("footer .made").textContent, "Checked " + day(lists[open].checked) + "."].join("\n");
+  const md = (id = open) => ["# " + lists[id].title, "",
+    ...lists[id].rows.map(c => `- **${c.name}**: ${c.headline}. ${c.control ? "Date" : "Fully post-quantum"}: ${date(c)}. ${c.control ? "Status" : "User signatures"}: ${label(c, c.status)}. ${c.control ? `Covers: ${sentence(c.protects)}. ` : ""}${c.control ? "Now" : "Latest"}: ${c.now} ${c.next ? `Next: ${c.next}${c.next.endsWith(".") ? "" : "."} ` : ""}${c.missing ? `Full security: ${c.missing} ` : ""}${c.control ? `Who can stop it: ${sentence(c.control)}. ` : ""}${c.links.map(l => l.url).join(" , ")}`), "",
+    ...(id === "infrastructure" ? ["My view: " + document.querySelector(".view p").textContent, ""] : []),
+    document.querySelector("footer .made").textContent, "Checked " + day(lists[id].checked) + "."].join("\n");
+  window.PQ = { md, day };   // used by tools/prerender.py to write the Markdown and JSON copies
   const copy = document.querySelector(".copy"), word = copy.querySelector("span");
   copy.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(md()); word.textContent = "copied"; }
