@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Post-Quantum Readiness Tracker Decides Each Row</title>
+<meta name="description" content="How each row is decided: what fully post-quantum, signing live and live mean, the green and red date rule, what counts as a source, and how to send a.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://pqailivestatus.com/method/">
+<meta property="og:url" content="https://pqailivestatus.com/method/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Post-Quantum Readiness Tracker">
+<meta property="og:title" content="How the Post-Quantum Readiness Tracker Decides Each Row">
+<meta property="og:description" content="How each row is decided: what fully post-quantum, signing live and live mean, the green and red date rule, what counts as a source, and how to send a.">
+<meta property="og:image" content="https://pqailivestatus.com/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the Post-Quantum Readiness Tracker Decides Each Row">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@adiihq">
+<meta name="twitter:image" content="https://pqailivestatus.com/assets/og/home.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://pqailivestatus.com/#site", "url": "https://pqailivestatus.com/", "name": "Post-quantum readiness tracker", "publisher": {"@id": "https://pqailivestatus.com/#adithya"}, "author": {"@id": "https://pqailivestatus.com/#adithya"}, "sameAs": ["https://github.com/RealAdii/pq-timeline"]}, {"@type": "Person", "@id": "https://pqailivestatus.com/#adithya", "name": "Adithya", "url": "https://x.com/adiihq", "sameAs": ["https://x.com/adiihq"]}, {"@type": "WebPage", "@id": "https://pqailivestatus.com/method/#page", "url": "https://pqailivestatus.com/method/", "name": "How the Post-Quantum Readiness Tracker Decides Each Row", "description": "How each row is decided: what fully post-quantum, signing live and live mean, the green and red date rule, what counts as a source, and how to send a.", "inLanguage": "en", "isPartOf": {"@id": "https://pqailivestatus.com/#site"}, "author": {"@id": "https://pqailivestatus.com/#adithya"}, "dateModified": "2026-12-04", "breadcrumb": {"@id": "https://pqailivestatus.com/method/#crumbs"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://pqailivestatus.com/assets/og/home.png", "width": 1200, "height": 630}}, {"@type": "BreadcrumbList", "@id": "https://pqailivestatus.com/method/#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tracker", "item": "https://pqailivestatus.com/"}, {"@type": "ListItem", "position": 2, "name": "How each row is decided", "item": "https://pqailivestatus.com/method/"}]}]}</script>
+</head>
+<body class="page">
+<div class="shell" id="top">
+  <main>
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Tracker</a> / <span aria-current="page">How each row is decided</span></nav>
+    <section class="hero">
+      <h1>How each row is decided</h1>
+      <p class="answer">Each row in this post-quantum readiness tracker shows a status and a date taken from the sources linked under it. Both lists were last checked on 4 December 2026.</p>
+      <p class="by">Checked 4 December 2026. A personal project by <a href="https://x.com/adiihq">Adithya</a>.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">Chains</h2>
+      <p>The dates show when a chain is targeted to be fully post-quantum. "Signing live" covers user signatures only. Starknet's date is for its new L1. A chain with no published date shows No date.</p>
+      <p>The status is about user signatures only:</p>
+      <ul class="rulelist"><li><span class="st live">Signing live</span> users can sign on mainnet</li><li><span class="st in_progress">In progress</span> test network or partly live</li><li><span class="st planned">Planned</span> announced</li><li><span class="st research">Research</span> undecided</li><li><span class="st not_established">Not established</span> unconfirmed</li></ul>
+      <p>The first six are in an order I chose. The rest follow by the date shown: live first, then targets, then the rest.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">Companies</h2>
+      <p>Each company has one date: the date it has set, "Since" a date when it is already live, or "Partly live". The status says what customers can use:</p>
+      <ul class="rulelist"><li><span class="st live">Live</span> customers can use it now</li><li><span class="st in_progress">In progress</span> beta, test network or partly live</li><li><span class="st planned">Planned</span> announced</li><li><span class="st research">Research</span> being studied</li><li><span class="st no_public_plan">No plan found</span> none on its site or X</li></ul>
+      <p>"Covers" says which part the row is about: key exchange, signatures, or both. "Who can stop it" says who could halt the change: One company, No single operator, Council or multisig, Not stated. The view behind that column is on the <a href="/infrastructure/">infrastructure page</a>.</p>
+      <p>Crypto companies first, starting with seven I chose. The rest go live first, then dated, then no date.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">Green and red dates</h2>
+      <p>The same rule colours every row. For chains, a green date means live now, or officially targeted by the end of March 2027; a red date means later than March 2027, or no date. For companies, green means live, or officially targeted by the end of March 2027; red means later, or no official date. A grey date means not established from the sources I checked.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">What counts as a source</h2>
+      <p>Every row links at least one source, and a row shows a date only when a source gives one. There are 137 source links across 71 rows; 64 rows have more than one. 93 of the links are on the project's or company's own website, 34 are posts on X and 2 are on GitHub. A company is marked "No plan found" when no post-quantum plan was found on its website or X account.</p>
+      <p>Every page lists its own sources. All of them are in <a href="/data.json">data.json</a>, and the full list is in <a href="/index.md">index.md</a>.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">How often it is checked</h2>
+      <p>Both lists were last checked on 4 December 2026. Each page's "Last updated" date is the checked date of the data it shows. Every change to the data files is listed below, newest first.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">Changes</h2>
+      <ul class="changes"><li><time datetime="2026-12-05">5 December 2026</time>: Starknet and Zcash</li><li><time datetime="2026-12-05">5 December 2026</time>: first version: 18 chains and 53 companies</li></ul><p class="sub">From the history of the data files: the date, and which rows changed.</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">Corrections</h2>
+      <p>If a row is wrong or out of date, send a DM to <a href="https://x.com/adiihq">Adithya on X</a> with the row and a source. In the words of the note on every page: "If you spot a mistake, please DM me and I'll fix it."</p>
+    </section>
+    <section class="block">
+      <h2 class="mono sub">Who runs it</h2>
+      <p>A personal project by <a href="https://x.com/adiihq">Adithya</a>. <a href="https://x.com/0xstark/status/2128858614626766960">Josh Stark</a> posted about wanting a quantum-readiness tracker, and <a href="https://x.com/binji_x/status/2128872332823257295">binji</a> replied that it should cover infrastructure too. The data is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code is MIT licensed.</p>
+    </section>
+    <nav class="block next" aria-label="More">
+      <h2 class="mono sub">More</h2>
+      <ul><li><a href="/">All 18 chains on one timeline</a></li><li><a href="/infrastructure/">All 53 companies</a></li><li><a href="/faq/">Post-quantum crypto FAQ</a></li></ul>
+    </nav>
+    <footer class="notes">
+      <div class="note"><h2 class="mono sub">A note from me</h2><p class="made">Hi, I'm <a href="https://x.com/adiihq">Adithya</a>. This is a personal project. <a href="https://x.com/0xstark/status/2128858614626766960">Josh Stark</a> posted about wanting a quantum-readiness tracker, and <a href="https://x.com/binji_x/status/2128872332823257295">binji</a> replied that it should cover infrastructure too. I just wanted to bring it to life. Some of the information could be wrong. If you spot a mistake, please <a href="https://x.com/adiihq">DM me</a> and I'll fix it.</p></div>
+      <p class="checked">Last updated <time datetime="2026-12-04">4 December 2026</time></p>
+      <p class="footlinks"><a href="/method/">How each row is decided</a> / <a href="/">Chains</a> / <a href="/infrastructure/">Companies</a> / <a href="/faq/">FAQ</a> / <a href="https://x.com/adiihq">Corrections: DM on X</a></p>
+    </footer>
+  </main>
+</div>
+</body></html>

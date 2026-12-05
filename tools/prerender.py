@@ -37,7 +37,7 @@ finally:
     srv.terminate()
 
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import pages, og
+import pages, og, changes as changelog
 v = json.loads(out)
 v = json.loads(v) if isinstance(v, str) else v
 R, I = v["data"]["chains"], v["data"]["infrastructure"]
@@ -52,8 +52,7 @@ built = date.today().isoformat()   # when the files last changed; "checked" is w
 ld = {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Post-quantum readiness tracker",
-     "author": {"@id": SITE + "/#adithya"}},
+    pages.WEBSITE,
     {"@type": "Person", "@id": SITE + "/#adithya", "name": "Adithya", "url": "https://x.com/adiihq", "sameAs": ["https://x.com/adiihq"]},
     {"@type": "Dataset", "@id": SITE + "/#dataset", "url": SITE + "/",
      "name": "Post-quantum readiness of blockchains and crypto infrastructure",
@@ -61,6 +60,7 @@ ld = {
      "keywords": ["post-quantum", "quantum readiness", "quantum resistant blockchain", "post-quantum cryptography", "Bitcoin quantum", "Ethereum quantum", "crypto exchanges post-quantum"],
      "creator": {"@id": SITE + "/#adithya"}, "dateModified": checked, "isAccessibleForFree": True,
      "license": "https://creativecommons.org/licenses/by/4.0/",
+     "isBasedOn": ["https://x.com/0xstark/status/2128858614626766960", "https://x.com/binji_x/status/2128872332823257295"],
      "distribution": [
        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data.json"},
        {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": SITE + "/index.md"}]},
@@ -135,7 +135,8 @@ def check(page, md, where):
 ok = check(page, full, "local")
 
 # Entity pages (tools/pages.py): /infrastructure/, /faq/, /chains/{id}/, /companies/..., /compare/...
-site = pages.build(v["html"], R, I)
+log = changelog.changes()
+site = pages.build(v["html"], R, I, changes=log)
 files = site["files"]
 for d in ("chains", "companies", "compare"):   # drop pages for rows that no longer have one
     for base, _, names in os.walk(d):
@@ -156,6 +157,11 @@ open("llms.txt", "w").write(llms + f"""
 - [Crypto wallets]({SITE}/companies/wallets/): {", ".join(c["name"] for c in site["members"]["wallet"])}
 - [No public post-quantum plan]({SITE}/companies/no-public-plan/): {", ".join(c["name"] for c in site["noplan"])}
 
+## Method
+- [How each row is decided]({SITE}/method/): what the statuses and the green and red dates mean, what counts as a source, how to send a correction
+
+## Changes
+""" + "".join(f"- {x['date']}: {x['text']}\n" for x in log) + """
 ## Comparisons
 """ + "".join(f"- [{n}]({SITE}/compare/{a}-vs-{b}/) ([Markdown]({SITE}/compare/{a}-vs-{b}.md))\n"
               for a, b in pages.PAIRS for n in [f"{byid[a]['name']} vs {byid[b]['name']}"]) + """
@@ -166,8 +172,8 @@ open("llms.txt", "w").write(llms + f"""
 
 # lastmod is the checked date of the data a page shows (see tools/pages.py), never the build time
 lastmod = dict(site["pages"])
-order = ["", "infrastructure", "faq", "compare"]
-urls = [("", checked), ("index.md", checked), ("llms.txt", checked), ("data.json", checked)] + \
+order = ["", "infrastructure", "faq", "compare", "method"]
+urls = [("", checked)] + \
        [(p, lastmod[p]) for p in order[1:]] + sorted((p, m) for p, m in lastmod.items() if p not in order)
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}/{p}{'/' if p and '.' not in p else ''}</loc><lastmod>{m}</lastmod></url>\n" for p, m in urls) + "</urlset>\n")
@@ -184,8 +190,12 @@ if want - links: probs.append(f"home has no link to {sorted(want - links)[:5]}")
 # Key facts: the page (app.js) and pages.key_facts() must say the same thing, word for word
 shown = [H.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r"<li>(.*?)</li>", re.search(r'<section class="keyfacts".*?</section>', page, re.S).group(0), re.S)]
 if shown != pages.key_facts(R, I): probs.append(f"key facts differ: page {shown} vs data {pages.key_facts(R, I)}")
+if 'href="/method/"' not in page: probs.append("home footer has no link to /method/")
 if "post-quantum readiness tracker" not in re.search(r'<section class="hero">.*?</section>', page, re.S).group(0): probs.append("hero lacks the category phrase")
 sm = open("sitemap.xml").read()
+for loc in re.findall(r"<loc>([^<]+)</loc>", sm):
+    if not loc.endswith("/"): probs.append(f"sitemap has a non-HTML URL {loc}")
+    elif not exists(loc[len(SITE):]): probs.append(f"sitemap URL has no page {loc}")
 for p, m in site["pages"]:
     if f"<loc>{pages.url(p)}</loc><lastmod>{m}</lastmod>" not in sm: probs.append(f"sitemap lastmod for /{p} is not {m}")
 rb = open("robots.txt").read()
@@ -207,7 +217,7 @@ if len(sys.argv) > 2 and sys.argv[1] == "--check":
     home = get(base + "/")
     ok = check(home, get(base + "/index.md"), base) and ok if isinstance(home, str) else False
     sample = ["chains/bitcoin", "companies/coinbase", "companies/cloudflare", "companies/exchanges", "companies/no-public-plan",
-              "compare/bitcoin-vs-ethereum", "compare", "infrastructure", "faq"]
+              "compare/bitcoin-vs-ethereum", "compare", "infrastructure", "faq", "method"]
     for p in sample:
         t = get(f"{base}/{p}/")
         if not isinstance(t, str): print(f"  {base}/{p}/: HTTP {t} (not deployed yet?)"); ok = False; continue
@@ -216,4 +226,11 @@ if len(sys.argv) > 2 and sys.argv[1] == "--check":
     for p in ["chains/bitcoin.md", "companies/coinbase.md", "robots.txt", "favicon.ico", "site.webmanifest", "assets/og/home.png"]:
         try: urllib.request.urlopen(urllib.request.Request(f"{base}/{p}", headers={"User-Agent": "prerender-check"})); print(f"  {base}/{p}: ok")
         except urllib.error.HTTPError as x: print(f"  {base}/{p}: HTTP {x.code}"); ok = False
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"{base}/no-such-page/", headers={"User-Agent": "prerender-check"}))
+        print(f"  {base}/no-such-page/: 200, expected 404"); ok = False
+    except urllib.error.HTTPError as x:
+        body = x.read().decode(errors="replace")
+        good = x.code == 404 and "Page not found" in body
+        print(f"  {base}/no-such-page/: HTTP {x.code}" + (", custom page ok" if good else ", not the custom 404 page")); ok = ok and good
 sys.exit(0 if ok else 1)

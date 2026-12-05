@@ -157,3 +157,13 @@ footer.notes{padding:20px 0 80px}
   .cmp th,.cmp td{padding-right:10px}
 }
 .block>p.mono{font-size:11px;margin-bottom:8px}
+
+/* Batch 3: footer links, method page */
+.footlinks{margin-top:8px;font-size:13px}
+.footlinks a{color:var(--sub);text-underline-offset:3px}
+.footlinks a:hover{color:var(--blue)}
+.rulelist{list-style:none;display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;font-size:15px}
+.rulelist .st{min-width:118px}
+.block>p+p{margin-top:10px}
+.changes{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:15px}
+.changes time{font-weight:500}

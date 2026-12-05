@@ -42,7 +42,7 @@
       }
     },
     {
-      "src": "/((?:chains|companies|compare)/[a-z0-9-]+|infrastructure|faq|compare)",
+      "src": "/((?:chains|companies|compare)/[a-z0-9-]+|infrastructure|faq|compare|method)",
       "status": 308,
       "headers": {
         "Location": "/$1/"
@@ -123,11 +123,16 @@
       }
     },
     {
-      "src": "/((?:chains|companies|compare)/[a-z0-9-]+|infrastructure|faq|compare)/",
+      "src": "/((?:chains|companies|compare)/[a-z0-9-]+|infrastructure|faq|compare|method)/",
       "dest": "/$1/index.html"
     },
     {
       "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

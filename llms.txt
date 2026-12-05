@@ -31,6 +31,13 @@ Every row has a status, a date and at least one source link. Dates are the ones 
 - [Crypto wallets](https://pqailivestatus.com/companies/wallets/): Trezor, Ledger, MetaMask, OKX, Safe, Trust Wallet, Turnkey, Phantom, Ready
 - [No public post-quantum plan](https://pqailivestatus.com/companies/no-public-plan/): Bybit, Chainlink, Infura, Phantom, QuickNode, Ready, Tether, Upbit, WhatsApp, Wormhole
 
+## Method
+- [How each row is decided](https://pqailivestatus.com/method/): what the statuses and the green and red dates mean, what counts as a source, how to send a correction
+
+## Changes
+- 2026-12-05: Starknet and Zcash
+- 2026-12-05: first version: 18 chains and 53 companies
+
 ## Comparisons
 - [Bitcoin vs Ethereum](https://pqailivestatus.com/compare/bitcoin-vs-ethereum/) ([Markdown](https://pqailivestatus.com/compare/bitcoin-vs-ethereum.md))
 - [Ethereum vs Solana](https://pqailivestatus.com/compare/ethereum-vs-solana/) ([Markdown](https://pqailivestatus.com/compare/ethereum-vs-solana.md))

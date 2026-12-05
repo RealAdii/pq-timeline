@@ -39,6 +39,26 @@ HUBS = {"exchange": {"path": "companies/exchanges", "crumb": "Exchanges", "lead"
         "wallet": {"path": "companies/wallets", "crumb": "Wallets", "lead": "Post-Quantum Crypto Wallets",
                    "h1": "Which crypto wallets are post-quantum ready?"}}
 NOPLAN = "companies/no-public-plan"
+REPO = "https://github.com/RealAdii/pq-timeline"
+# The domain each entity owns, for `sameAs` on its page. A source link counts as the entity's official site only
+# when its host is this domain or a subdomain of it. Entities without one (only X posts, a forum, a GitHub repo,
+# or another company's site, such as Ripple's for the XRP Ledger) get no sameAs. starkware.co is never used.
+OFFICIAL = {
+    "starknet": "starknet.io", "near": "near.org", "solana": "solana.com", "ethereum": "ethereum.org", "bnb": "bnbchain.org",
+    "cardano": "cardano.org", "sui": "sui.io", "polygon": "polygon.technology", "tempo": "tempo.com", "stacks": "stacks.co",
+    "celestia": "celestia.org", "bittensor": "bittensor.com", "zama": "zama.org",
+    "cloudflare": "cloudflare.com", "aws": "aws.amazon.com", "google-cloud": "cloud.google.com", "azure": "microsoft.com",
+    "akamai": "akamai.com", "fastly": "fastly.com", "apple": "apple.com", "firefox": "mozilla.org", "signal": "signal.org",
+    "whatsapp": "whatsapp.com", "openssh": "openssh.com", "coinbase": "coinbase.com", "binance": "binance.com",
+    "kraken": "kraken.com", "bybit": "bybit.com", "upbit": "upbit.com", "fireblocks": "fireblocks.com", "bitgo": "bitgo.com",
+    "anchorage": "anchorage.com", "safe": "safe.global", "turnkey": "turnkey.com", "ledger": "ledger.com", "trezor": "trezor.io",
+    "phantom": "phantom.com", "ready": "ready.co", "circle": "circle.com", "tether": "tether.io", "visa": "visa.com",
+    "mastercard": "mastercard.com", "stripe": "stripe.com", "swift": "swift.com", "chainlink": "chain.link",
+    "layerzero": "layerzero.network", "wormhole": "wormhole.com", "infura": "infura.io", "alchemy": "alchemy.com",
+    "quicknode": "quicknode.com", "lido": "lido.fi", "eigenlayer": "eigenlayer.xyz", "lets-encrypt": "letsencrypt.org",
+    "digicert": "digicert.com", "thales": "thalesgroup.com", "yubico": "yubico.com", "okta": "okta.com",
+    "1password": "1password.com", "succinct": "succinct.xyz", "risc-zero": "risczero.com", "espresso": "espressosys.com"}
+PRODUCTS = {"firefox", "openssh", "google-chrome-android"}   # software, not a company: typed Thing, not Organization
 # Chain pairs the engines' fan-out searches run. No other pairs. The swapped order redirects (vercel.json).
 PAIRS = [("bitcoin", "ethereum"), ("ethereum", "solana"), ("bitcoin", "solana")]
 RELATIVE = re.compile(r"\b(within|in months|in weeks|in days|soon|today|tomorrow|yesterday|recently|currently|this (week|month|year)|"
@@ -79,6 +99,33 @@ def inl(label):
     """A date label inside a sentence: 'By Q1/Q2 2027' -> 'by Q1/Q2 2027', 'Q1 2027 (L1 target)' -> 'Q1 2027, L1 target'."""
     if re.match(r"(By|End of|No later than) ", label): label = label[0].lower() + label[1:]
     return re.sub(r"\s*\(([^()]*)\)$", r", \1", label)
+
+
+def host_of(u):
+    from urllib.parse import urlparse
+    return (urlparse(u).hostname or "").lower()
+
+
+def official_url(c):
+    """The entity's homepage if a source is the homepage, else its first source on its own domain, else None."""
+    dom = OFFICIAL.get(c["id"])
+    if not dom: return None
+    own = [l["url"] for l in c["links"] if (host_of(l["url"]) == dom or host_of(l["url"]).endswith("." + dom))
+           and "starkware" not in host_of(l["url"])]
+    # sameAs names the entity itself, so it is the homepage of the domain one of its own sources is on
+    return f"https://{dom}/" if own else None
+
+
+def entity(c, node_id, company):
+    n = {"@type": "Organization" if company and c["id"] not in PRODUCTS else "Thing", "@id": node_id, "name": c["name"]}
+    o = official_url(c)
+    if o: n["sameAs"] = [o]
+    return n
+
+
+def mentions(text, name):
+    """Does a row's own text name this chain? Case-sensitive whole words, so NEAR is not 'near'."""
+    return re.search(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", text) is not None
 
 
 def sentence(t):
@@ -261,7 +308,7 @@ def og_file(kind, id_):
     return f"assets/og/{kind}/{id_}.png" if kind else "assets/og/home.png"
 
 
-def head(title, desc, path, ld, og, extra=""):
+def head(title, desc, path, ld, og, extra="", canonical=True):
     u = url(path)
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     img = SITE + "/" + og
@@ -273,8 +320,7 @@ def head(title, desc, path, ld, og, extra=""):
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="{u}">
-<meta property="og:url" content="{u}">
+{f'<link rel="canonical" href="{u}">' + chr(10) + f'<meta property="og:url" content="{u}">' if canonical else ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Post-Quantum Readiness Tracker">
 <meta property="og:title" content="{e(title)}">
@@ -302,15 +348,24 @@ def head(title, desc, path, ld, og, extra=""):
 """
 
 
+FOOTLINKS = ('<p class="footlinks"><a href="/method/">How each row is decided</a> / <a href="/">Chains</a> / '
+             '<a href="/infrastructure/">Companies</a> / <a href="/faq/">FAQ</a> / <a href="https://x.com/adiihq">Corrections: DM on X</a></p>')
+
+
 def foot(note, updated):
     return f"""    <footer class="notes">
       {note}
       <p class="checked">Last updated <time datetime="{updated}">{long_day(updated)}</time></p>
+      {FOOTLINKS}
     </footer>
   </main>
 </div>
 </body></html>
 """
+
+
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Post-quantum readiness tracker",
+           "publisher": {"@id": SITE + "/#adithya"}, "author": {"@id": SITE + "/#adithya"}, "sameAs": [REPO]}
 
 
 def graph(path, title, desc, modified, crumbs, extra=(), og=None):
@@ -320,7 +375,7 @@ def graph(path, title, desc, modified, crumbs, extra=(), og=None):
             "breadcrumb": {"@id": u + "#crumbs"}}
     if og: page["primaryImageOfPage"] = {"@type": "ImageObject", "url": SITE + "/" + og, "width": 1200, "height": 630}
     return {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Post-quantum readiness tracker"},
+        WEBSITE,
         {"@type": "Person", "@id": SITE + "/#adithya", "name": "Adithya", "url": "https://x.com/adiihq", "sameAs": ["https://x.com/adiihq"]},
         page,
         {"@type": "BreadcrumbList", "@id": u + "#crumbs", "itemListElement": [
@@ -396,7 +451,7 @@ def md_links(c):
 
 # ---------- build ----------
 
-def build(snapshot, R, I, built=None):
+def build(snapshot, R, I, built=None, changes=()):
     """Return a dict: files {relative path: text}, qa (FAQ pairs), chains (sorted), pages [(path, lastmod)], og {png: spec}."""
     chains = sorted(R["chains"], key=order_key)
     byc = {c["id"]: c for c in chains}
@@ -469,6 +524,12 @@ def build(snapshot, R, I, built=None):
                    ", ".join(me(x) for x in group) + ".")
         else:
             cmp = f"{c['name']} is one of {len(group)} fully post-quantum chains in this tracker."
+        if c["fullKind"] == "target":
+            earlier = [x for x in chains if x["fullKind"] == "target" and x["fullDate"] < c["fullDate"]]
+            same = [x for x in chains if x["fullKind"] == "target" and x["fullDate"] == c["fullDate"] and x is not c]
+            later = [x for x in chains if x["fullKind"] == "target" and x["fullDate"] > c["fullDate"]]
+            cmp += (f" Of all {len(chains)} chains, {len(earlier)} have an earlier published date, {len(same)} the same date, "
+                    f"{len(later)} a later one and {len(by_kind.get('none', []))} no date.")
         if live_sign:
             cmp += (" Chains where users can already sign with post-quantum signatures on mainnet: " +
                     ", ".join(me(x) for x in live_sign) + ".")
@@ -482,9 +543,13 @@ def build(snapshot, R, I, built=None):
         ms = f' An earlier step: {e(c["milestone"]["label"])}, by {e(long_day(c["milestone"]["date"]))}.' if c.get("milestone") else ""
         md_link = f'<link rel="alternate" type="text/markdown" href="/{p}.md" title="Markdown version for agents">\n'
         ogf = og_file("chains", c["id"])
-        ld = graph(p, title, desc, rc, crumbs, og=ogf, extra=[{"@type": "Thing", "@id": url(p) + "#chain", "name": c["name"]}])
+        ld = graph(p, title, desc, rc, crumbs, og=ogf, extra=[entity(c, url(p) + "#chain", False)])
         ld["@graph"][2]["about"] = {"@id": url(p) + "#chain"}
         pairs = [(a, b) for a, b in PAIRS if c["id"] in (a, b)]
+        rel = [x for x in sorted(items, key=co_order) if any(mentions(x[k], c["name"]) for k in ("headline", "now", "next"))]
+        rel_html = ('<dl class="nowlist">' + "".join(f'<div><dt>{co_link(x)} <span class="sub">({e(co_label(x))})</span></dt><dd>'
+                    + e(" ".join(x[k] if x[k].endswith(".") else x[k] + "." for k in ("headline", "now", "next") if mentions(x[k], c["name"]))) + "</dd></div>" for x in rel)
+                    + "</dl>") if rel else ""
         more = [(f"Is {x['name']} quantum safe?", href("chains/" + x["id"])) for x in nb]
         more += [(f"{byc[a]['name']} vs {byc[b]['name']}, compared", href("compare/" + pair_slug(a, b))) for a, b in pairs]
         more += [(f"All {len(chains)} chains on one timeline", "/"), ("Post-quantum crypto FAQ", href("faq"))]
@@ -500,6 +565,8 @@ def build(snapshot, R, I, built=None):
     + block(f"When {e(c['name'])} is fully post-quantum", f"<p>{e(c['missing'])}{ms}</p>") \
     + block("Sources" if len(c["links"]) > 1 else "Source", links_html(c)) \
     + block("Compared with other chains", f"<p>{cmp}</p>") \
+    + block("What the status means", status_html(c, R)) \
+    + (block(f"Companies whose rows mention {e(c['name'])}", rel_html) if rel_html else "") \
     + nav("More chains", more) + foot(note, rc)
         md = "\n".join([
             f"# {q}", "", answer(c), "",
@@ -531,7 +598,8 @@ def build(snapshot, R, I, built=None):
         rel += [(f"All {len(noplan)} companies with no public plan", href(NOPLAN)), (f"All {len(items)} infrastructure companies on one timeline", href("infrastructure")),
                 (f"All {len(chains)} blockchains on one timeline", "/"), ("Post-quantum crypto FAQ", href("faq"))]
         ogf = og_file("companies", c["id"])
-        ld = graph(p, title, desc, ic, crumbs, og=ogf, extra=[{"@type": "Thing", "@id": url(p) + "#company", "name": c["name"]}])
+        ld = graph(p, title, desc, ic, crumbs, og=ogf, extra=[entity(c, url(p) + "#company", True)])
+        named = [x for x in chains if any(mentions(c[k], x["name"]) for k in ("headline", "now", "next"))]
         ld["@graph"][2]["about"] = {"@id": url(p) + "#company"}
         md_link = f'<link rel="alternate" type="text/markdown" href="/{p}.md" title="Markdown version for agents">\n'
         html = head(title, desc, p, ld, ogf, md_link) + crumbs_html(crumbs) + f"""    <section class="hero">
@@ -546,6 +614,7 @@ def build(snapshot, R, I, built=None):
     + block("What is next", f"<p>{e(c['next'])}{'' if c['next'].endswith('.') else '.'}</p>") \
     + block("Sources" if len(c["links"]) > 1 else "Source", links_html(c)) \
     + (block("Compared with others", "".join(f"<p>{x}</p>" for x in peers)) if peers else "") \
+    + (block("Chains this row mentions", "<p>" + ", ".join(f"{chain_link(x)} ({e(LABEL[x['status']])}, fully post-quantum: {e(x['fullLabel'])})" for x in named) + ".</p>") if named else "") \
     + nav("More", rel) + foot(note, ic)
         md = md_doc(q, co_answer(c), [f"Status: {co_label(c)} ({CO_RULES[c['status']]})", f"Date: {co_date(c)}", f"Covers: {covers(c)}",
                                       f"Who can stop it: {sentence(c['control'])}", f"Type: {cat_names(c)}", f"In short: {c['headline']}", f"Checked: {ic}"],
@@ -717,7 +786,7 @@ def build(snapshot, R, I, built=None):
         ("What do the green and red dates mean?",
          f"A green date means {green_rule}. A red date means later than March 2027, or no date. The same rule is used for every row."),
         ("Who makes this tracker, and how is it checked?",
-         f"It is a personal project by <a href=\"https://x.com/adiihq\">Adithya</a>. Every row links to its sources, and the data was last checked on {long_day(both)}. If something is wrong, a DM on X gets it fixed."),
+         f"It is a personal project by <a href=\"https://x.com/adiihq\">Adithya</a>. Every row links to its sources, and the data was last checked on {long_day(both)}. If something is wrong, a DM on X gets it fixed. <a href=\"{href('method')}\">How each row is decided</a>."),
     ]
     title = "Post-Quantum Crypto FAQ: Which Chains Are Ready?"
     desc = clip(f"Which blockchains are post-quantum secure, which have signing live, and when Bitcoin and Ethereum get there. Answers from a tracker of {len(chains)} chains and {len(items)} companies.")
@@ -732,7 +801,93 @@ def build(snapshot, R, I, built=None):
     <section class="faq">
 """ + "".join(f'      <div class="qa"><h2>{e(q_)}</h2><p>{a_}</p></div>\n' for q_, a_ in qa) + """    </section>
 """ + foot(note, both), both, HOME_OG)
-    return {"files": out, "qa": qa, "chains": chains, "pages": pages, "og": og, "paged": paged, "noplan": noplan, "members": members}
+    full_note = re.search(r'<p class="full">(.*?)</p>', snapshot, re.S)
+    method_and_404(add, out, dict(R, _full_note=full_note.group(1).strip() if full_note else ""), I, chains, items, note, both, rc, ic, HOME_OG, changes, home)
+    return {"files": out, "qa": qa, "chains": chains, "changes": list(changes), "pages": pages, "og": og, "paged": paged, "noplan": noplan, "members": members}
+
+
+# ---------- method page, 404, status explainer ----------
+
+CHAIN_GREEN, CHAIN_RED = "live now, or officially targeted by the end of March 2027", "later than March 2027, or no date"
+CO_GREEN, CO_RED = "live, or officially targeted by the end of March 2027", "later, or no official date"
+GREY = "not established from the sources I checked"
+CO_ORDER = "Crypto companies first, starting with seven I chose. The rest go live first, then dated, then no date."
+
+
+def tone(kind, end, label):
+    """The same colour rule app.js uses."""
+    if kind == "live" or (kind == "target" and end and end <= "2027-03-31"): return "green"
+    return "grey" if label == "Not established" else "red"
+
+
+def status_html(c, R):
+    t = tone(c["fullKind"], c["fullDate"], c["fullLabel"])
+    if c["fullKind"] == "target":
+        date_s = (f"The timeline shows {e(c['fullLabel'])} as the date {e(c['name'])} is targeted to be fully post-quantum. "
+                  f"The bar ends on the last day of that period.")
+    elif c["fullKind"] == "live":
+        date_s = f"{e(c['name'])} is fully post-quantum, so the timeline shows it as live."
+    else:
+        date_s = f"{e(c['name'])} has no published date for being fully post-quantum, so the timeline shows No date."
+    rule = {"green": CHAIN_GREEN, "red": CHAIN_RED, "grey": GREY}[t]
+    return (f'<p><span class="st {e(c["status"])}">{e(LABEL[c["status"]])}</span> means {e(R["statusRules"].get(c["status"], ""))}. '
+            f'"Signing live" covers user signatures only.</p><p>{date_s} The date is {t}: {rule}. '
+            f'<a href="{href("method")}">How each row is decided</a>.</p>')
+
+
+def method_and_404(add, out, R, I, chains, items, note, both, rc, ic, HOME_OG, changes, home):
+    links = [(c, l) for c in chains + items for l in c["links"]]
+    on_x = sum(host_of(l["url"]) in ("x.com", "twitter.com") for _, l in links)
+    on_gh = sum(host_of(l["url"]).endswith("github.com") for _, l in links)
+    own = sum(1 for c, l in links if official_url({"id": c["id"], "links": [l]}))
+    multi = sum(len(c["links"]) > 1 for c in chains + items)
+    present = lambda key: [v for v in dict.fromkeys(c[key] for c in items)]
+    p = "method"
+    title = "How the Post-Quantum Readiness Tracker Decides Each Row"
+    first = (f"Each row in this post-quantum readiness tracker shows a status and a date taken from the sources linked under it. "
+             f"Both lists were last checked on {long_day(both)}.")
+    desc = fit_desc("How each row is decided: what fully post-quantum, signing live and live mean, the green and red date rule, what counts as a source, and how to send a correction.", both, "Checked")
+    crumbs = [home, ("How each row is decided", p)]
+    st = lambda rules, lab: "<ul class=\"rulelist\">" + "".join(f'<li><span class="st {e(k)}">{e(lab(k))}</span> {e(v)}</li>' for k, v in rules.items()) + "</ul>"
+    ch = "".join(f'<li><time datetime="{x["date"]}">{long_day(x["date"])}</time>: {e(x["text"])}</li>' for x in changes)
+    body = (
+        block("Chains", f"""<p>{R.get("_full_note", "")} A chain with no published date shows No date.</p>
+      <p>The status is about user signatures only:</p>
+      {st(R["statusRules"], lambda k: LABEL[k])}
+      <p>{e(R["orderRule"])}</p>""")
+        + block("Companies", f"""<p>Each company has one date: the date it has set, "Since" a date when it is already live, or "Partly live". The status says what customers can use:</p>
+      {st({k: v for k, v in CO_RULES.items() if any(c["status"] == k for c in items)}, lambda k: co_label({"status": k}))}
+      <p>"Covers" says which part the row is about: key exchange, signatures, or both. "Who can stop it" says who could halt the change: {e(", ".join(sentence(v) for v in present("control")))}. The view behind that column is on the <a href="{href('infrastructure')}">infrastructure page</a>.</p>
+      <p>{e(CO_ORDER)}</p>""")
+        + block("Green and red dates", f"""<p>The same rule colours every row. For chains, a green date means {CHAIN_GREEN}; a red date means {CHAIN_RED}. For companies, green means {CO_GREEN}; red means {CO_RED}. A grey date means {GREY}.</p>""")
+        + block("What counts as a source", f"""<p>Every row links at least one source, and a row shows a date only when a source gives one. There are {len(links)} source links across {len(chains) + len(items)} rows; {multi} rows have more than one. {own} of the links are on the project's or company's own website, {on_x} are posts on X and {on_gh} are on GitHub. A company is marked "No plan found" when no post-quantum plan was found on its website or X account.</p>
+      <p>Every page lists its own sources. All of them are in <a href="/data.json">data.json</a>, and the full list is in <a href="/index.md">index.md</a>.</p>""")
+        + block("How often it is checked", f"""<p>{f"Both lists were last checked on {long_day(rc)}" if rc == ic else f"Chains were last checked on {long_day(rc)} and companies on {long_day(ic)}"}. Each page's "Last updated" date is the checked date of the data it shows. Every change to the data files is listed below, newest first.</p>""")
+        + (block("Changes", f'<ul class="changes">{ch}</ul><p class="sub">From the history of the data files: the date, and which rows changed.</p>') if changes else "")
+        + block("Corrections", """<p>If a row is wrong or out of date, send a DM to <a href="https://x.com/adiihq">Adithya on X</a> with the row and a source. In the words of the note on every page: "If you spot a mistake, please DM me and I'll fix it."</p>""")
+        + block("Who runs it", """<p>A personal project by <a href="https://x.com/adiihq">Adithya</a>. <a href="https://x.com/0xstark/status/2128858614626766960">Josh Stark</a> posted about wanting a quantum-readiness tracker, and <a href="https://x.com/binji_x/status/2128872332823257295">binji</a> replied that it should cover infrastructure too. The data is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code is MIT licensed.</p>""")
+    )
+    html = head(title, desc, p, graph(p, title, desc, both, crumbs, og=HOME_OG[0]), HOME_OG[0]) + crumbs_html(crumbs) + f"""    <section class="hero">
+      <h1>How each row is decided</h1>
+      <p class="answer">{e(first)}</p>
+      {by_line(f"Checked {long_day(both)}.")}
+    </section>
+""" + body + nav("More", [(f"All {len(chains)} chains on one timeline", "/"), (f"All {len(items)} companies", href("infrastructure")), ("Post-quantum crypto FAQ", href("faq"))]) + foot(note, both)
+    add(p, html, both, HOME_OG)
+
+    # /404.html: same look, no canonical, served with status 404 by vercel.json
+    t404 = "Page Not Found: Post-Quantum Readiness Tracker"
+    d404 = "This page does not exist. The tracker covers when blockchains and crypto companies go post-quantum."
+    links404 = [(f"All {len(chains)} chains on one timeline", "/"), (f"All {len(items)} companies", href("infrastructure")),
+                ("Crypto exchanges", href(HUBS["exchange"]["path"])), ("Crypto custodians", href(HUBS["custodian"]["path"])),
+                ("Crypto wallets", href(HUBS["wallet"]["path"])), ("Chain comparisons", href("compare")),
+                ("Post-quantum crypto FAQ", href("faq")), ("How each row is decided", href("method"))]
+    ld404 = {"@context": "https://schema.org", "@graph": [WEBSITE]}
+    out["404.html"] = head(t404, d404, "", ld404, HOME_OG[0], canonical=False) + """    <section class="hero">
+      <h1>Page not found</h1>
+      <p class="answer">This page does not exist. These do:</p>
+    </section>
+""" + nav("Pages", links404) + foot(note, both)
 
 
 def verdict(a, b, R):
@@ -801,7 +956,7 @@ def graph_nodes(m):
     return [g for x in m.ld for g in json.loads(x).get("@graph", [])]
 
 
-DIRS = r"(chains|companies|compare)/[^/.#]+|infrastructure|faq|compare"
+DIRS = r"(chains|companies|compare)/[^/.#]+|infrastructure|faq|compare|method"
 
 
 def check_page(path, text, exists=None):
@@ -810,7 +965,8 @@ def check_page(path, text, exists=None):
     bad = []
     if "\u2014" in text or "\u2013" in text: bad.append(f"{path}: dash")
     m = Meta(); m.feed(text)
-    want = url(path[:-len("index.html")].rstrip("/"))
+    is404 = path == "404.html"
+    want = None if is404 else url(path[:-len("index.html")].rstrip("/"))
     if m.canon != want: bad.append(f"{path}: canonical {m.canon} != {want}")
     if not m.title or len(m.title) > 60: bad.append(f"{path}: title length {len(m.title or '')}")
     if not m.desc or len(m.desc) > 160: bad.append(f"{path}: description length {len(m.desc or '')}")
@@ -834,7 +990,12 @@ def check_page(path, text, exists=None):
     if "StarkWare" in t.replace("starkware.co", ""): bad.append(f"{path}: StarkWare in visible text")
     ans = re.search(r'<p class="answer">(.*?)</p>', text, re.S)
     if ans and RELATIVE.search(ans.group(1)): bad.append(f"{path}: relative time in first sentence")
-    if path != "index.html":
+    site_node = next((g for g in nodes if g.get("@type") == "WebSite"), None)
+    if not site_node or site_node.get("publisher", {}).get("@id") != SITE + "/#adithya" or REPO not in site_node.get("sameAs", []):
+        bad.append(f"{path}: WebSite node lacks publisher Adithya or the repo in sameAs")
+    if any(g.get("@type") == "Organization" and "starkware" in json.dumps(g).lower() for g in nodes): bad.append(f"{path}: StarkWare Organization")
+    if path != "index.html" and 'href="/method/"' not in text: bad.append(f"{path}: no link to /method/")
+    if path not in ("index.html", "404.html"):
         wp = next((g for g in nodes if g.get("@type") == "WebPage"), None)
         upd = re.search(r'<p class="checked">Last updated <time datetime="([^"]+)">', text)
         if not upd: bad.append(f"{path}: no visible Last updated")
@@ -868,6 +1029,23 @@ def check(site, R, I, exists, og_size=None):
         bad += check_page(path, text, exists)
         d = path[:-len("/index.html")]
         if re.fullmatch(r"(chains|companies|compare)/[^/]+", d) and d + ".md" not in files: bad.append(f"{path}: no .md copy")
+    # about: every sameAs is one of that row's own source links, never a starkware domain
+    for c, kind in [(c, "chains") for c in R["chains"]] + [(c, "companies") for c in site["paged"]]:
+        p = f"{kind}/{c['id']}/index.html"
+        m = Meta(); m.feed(files.get(p, ""))
+        node = next((g for g in graph_nodes(m) if g.get("@id", "").endswith("#chain" if kind == "chains" else "#company")), None)
+        if not node: bad.append(f"{p}: no about entity"); continue
+        wp = next((g for g in graph_nodes(m) if g.get("@type") == "WebPage"), {})
+        if wp.get("about", {}).get("@id") != node["@id"]: bad.append(f"{p}: WebPage about does not point to the entity")
+        for u in node.get("sameAs", []):
+            hosts = [host_of(l["url"]) for l in c["links"]]
+            if not re.fullmatch(r"https://[^/]+/", u) or "starkware" in u or not any(h == host_of(u) or h.endswith("." + host_of(u)) for h in hosts):
+                bad.append(f"{p}: sameAs {u} is not the homepage of one of its own source domains")
+        if kind == "chains" and "What the status means" not in files[p]: bad.append(f"{p}: no status explainer")
+    meth = files.get("method/index.html", "")
+    for x in site.get("changes", []):
+        if H.escape(x["text"]) not in meth and x["text"] not in meth: bad.append(f"method: change {x['date']} missing")
+    if "404.html" not in files: bad.append("no 404.html")
     for png in site["og"]:
         if not exists("/" + png): bad.append(f"og image missing {png}"); continue
         if og_size:

@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pqailivestatus.com/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://pqailivestatus.com/index.md</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://pqailivestatus.com/llms.txt</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://pqailivestatus.com/data.json</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://pqailivestatus.com/infrastructure/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://pqailivestatus.com/faq/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://pqailivestatus.com/compare/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://pqailivestatus.com/method/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://pqailivestatus.com/chains/avalanche/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://pqailivestatus.com/chains/bitcoin/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://pqailivestatus.com/chains/bittensor/</loc><lastmod>2026-12-04</lastmod></url>
