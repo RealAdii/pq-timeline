@@ -83,11 +83,11 @@
 
   const sentence = t => t[0] + t.slice(1).toLowerCase();   // ONE COMPANY becomes One company
 
-  // Chains have their own page; a small link to it sits under the sources
+  // Every row has its own page (companies with no public plan share one); a small link sits under the sources
   function page(c) {
-    if (c.control) return null;
-    const a = el("a", "more", "Is " + c.name + " quantum safe? \u2192");
-    a.href = "/chains/" + c.id + "/";
+    const none = c.control && c.status === "no_public_plan";
+    const a = el("a", "more", none ? "All companies with no public plan \u2192" : "Is " + c.name + " quantum safe? \u2192");
+    a.href = c.control ? (none ? "/companies/no-public-plan/#" + c.id : "/companies/" + c.id + "/") : "/chains/" + c.id + "/";
     return a;
   }
 
@@ -161,6 +161,34 @@
       el("span", "", el("span", "key no", "Red date"), " " + list.red),
       list.rows.some(c => tone(when(c)) === "unknown") ? el("span", "", el("span", "key", "Grey date"), " not established from the sources I checked") : "");
   }
+  // Key facts under the hero, one sentence each. tools/pages.py key_facts() writes the same sentences and the prerender checks they match.
+  const and = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  const inl = l => (/^(By|End of|No later than) /.test(l) ? l[0].toLowerCase() + l.slice(1) : l).replace(/\s*\(([^()]*)\)$/, ", $1");
+  const longDay = iso => new Date(ms(iso)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const byName = (a, b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : 0;
+  function keyFacts() {
+    const n = R.chains.length, m = I.items.length, names = xs => and(xs.map(c => c.name));
+    const sign = R.chains.filter(c => c.status === "live").sort(byName);
+    const full = R.chains.filter(c => c.fullKind === "live").sort(byName);
+    const dated = R.chains.filter(c => c.fullKind === "target").sort((a, b) => a.fullDate.localeCompare(b.fullDate) || byName(a, b));
+    const first = dated.filter(c => c.fullDate === dated[0]?.fullDate);
+    const none = R.chains.filter(c => c.fullKind === "none").sort(byName);
+    const ilive = I.items.filter(c => c.status === "live"), noplan = I.items.filter(c => c.status === "no_public_plan");
+    const ex = I.items.filter(c => c.category.includes("exchange")), exlive = ex.filter(c => c.status === "live").sort(byName);
+    return [
+      sign.length ? `${sign.length} of the ${n} chains tracked have post-quantum signing live for users on mainnet: ${names(sign)}.` : `None of the ${n} chains tracked has post-quantum signing live for users on mainnet.`,
+      full.length ? `${full.length} of the ${n} chains tracked are fully post-quantum: ${names(full)}.` : `None of the ${n} chains tracked is fully post-quantum yet.`,
+      `${dated.length} chains have a published date for being fully post-quantum, in date order: ${names(dated)}.`,
+      first.length ? `The first expected to be fully post-quantum ${first.length > 1 ? "are" : "is"} ${and(first.map(c => `${c.name} (${inl(c.fullLabel)})`))}.` : "",
+      `${none.length} chains have no published date for being fully post-quantum: ${names(none)}.`,
+      `${ilive.length} of the ${m} infrastructure companies tracked have post-quantum cryptography live for customers, and ${noplan.length} have no public plan.`,
+      exlive.length ? `${exlive.length} of the ${ex.length} crypto exchanges tracked have post-quantum cryptography live for customers: ${names(exlive)}.` : `None of the ${ex.length} crypto exchanges tracked has post-quantum cryptography live for customers.`,
+      `Last updated ${longDay(R.checked > I.checked ? R.checked : I.checked)}.`,
+    ].filter(Boolean);
+  }
+  const facts = document.querySelector("#keyfacts ul");
+  if (facts && I) facts.replaceChildren(...keyFacts().map(t => el("li", "", t)));
+
   document.getElementById("count").textContent = R.chains.length + " chains";
   document.querySelector(".corners .checked").textContent = "Checked " + day(R.checked);
 

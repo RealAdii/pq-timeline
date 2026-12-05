@@ -20,5 +20,6 @@ No layer has a date.
 - [Cardano roadmap](https://cardano.org/roadmap/)
 - [Hoskinson on X](https://x.com/IOHK_Charles/status/2128512885680701484)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/cardano/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -36,6 +36,8 @@ try:
 finally:
     srv.terminate()
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import pages, og
 v = json.loads(out)
 v = json.loads(v) if isinstance(v, str) else v
 R, I = v["data"]["chains"], v["data"]["infrastructure"]
@@ -55,9 +57,9 @@ ld = {
     {"@type": "Person", "@id": SITE + "/#adithya", "name": "Adithya", "url": "https://x.com/adiihq", "sameAs": ["https://x.com/adiihq"]},
     {"@type": "Dataset", "@id": SITE + "/#dataset", "url": SITE + "/",
      "name": "Post-quantum readiness of blockchains and crypto infrastructure",
-     "description": f"When each of {len(R['chains'])} blockchains and {len(I['items'])} infrastructure companies (exchanges, custodians, wallets, banks, big tech) goes post-quantum: what is live today, the official target dates, and sources for each.",
+     "description": f"When each of {len(R['chains'])} blockchains and {len(I['items'])} infrastructure companies (exchanges, custodians, wallets, banks, big tech) goes post-quantum: what is live, the official target dates, and sources for each.",
      "keywords": ["post-quantum", "quantum readiness", "quantum resistant blockchain", "post-quantum cryptography", "Bitcoin quantum", "Ethereum quantum", "crypto exchanges post-quantum"],
-     "creator": {"@id": SITE + "/#adithya"}, "dateModified": built, "isAccessibleForFree": True,
+     "creator": {"@id": SITE + "/#adithya"}, "dateModified": checked, "isAccessibleForFree": True,
      "license": "https://creativecommons.org/licenses/by/4.0/",
      "distribution": [
        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data.json"},
@@ -65,6 +67,10 @@ ld = {
     {"@type": "ItemList", "name": "Blockchains, in the order shown", "numberOfItems": len(R["chains"]),
      "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c["name"], "url": f"{SITE}/chains/{c['id']}/"}
                          for i, c in enumerate(chains_shown)]},
+    {"@type": "ItemList", "name": "Infrastructure companies, in the order shown", "numberOfItems": len(infra_shown),
+     "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c["name"],
+                          "url": SITE + "/" + ("companies/no-public-plan/#" + c["id"] if c["status"] == "no_public_plan" else f"companies/{c['id']}/")}
+                         for i, c in enumerate(infra_shown)]},
   ]}
 page = re.sub(r'\n?<script type="application/ld\+json">.*?</script>', "", v["html"], flags=re.S)
 page = page.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n</head>", 1)
@@ -73,20 +79,23 @@ open("index.html", "w").write(page)
 
 intro = f"""# Post-quantum readiness tracker
 
-When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live today, the official target dates, and a source for every row.
+When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live, the official target dates, and a source for every row.
 
 - Website: {SITE}/
 - Data as JSON: {SITE}/data.json
 - Checked: {checked}
 - A personal project by Adithya (https://x.com/adiihq). Corrections: DM on X.
 - Colours on the site: green means live now or officially targeted by the end of March 2027, red means later or no date.
-"""
+
+## Key facts
+
+""" + "".join(f"- {f}\n" for f in pages.key_facts(R, I))
 full = intro + "\n" + v["chains"].replace("# ", "## ", 1) + "\n\n" + v["infra"].replace("# ", "## ", 1) + "\n"
 open("index.md", "w").write(full)
 open("llms-full.txt", "w").write(full)
-open("llms.txt", "w").write(f"""# Post-quantum readiness tracker
+llms = (f"""# Post-quantum readiness tracker
 
-> When {len(R['chains'])} blockchains and {len(I['items'])} infrastructure companies go post-quantum: what is live today, the official target dates, and sources. Checked {checked}. A personal project by Adithya (https://x.com/adiihq).
+> When {len(R['chains'])} blockchains and {len(I['items'])} infrastructure companies go post-quantum: what is live, the official target dates, and sources. Checked {checked}. A personal project by Adithya (https://x.com/adiihq).
 
 Every row has a status, a date and at least one source link. Dates are the ones each project or company has published; no date means none was found.
 
@@ -99,21 +108,12 @@ Every row has a status, a date and at least one source link. Dates are the ones 
 - [Chains, all on one timeline]({SITE}/): {", ".join(c["name"] for c in chains_shown)}
 - [Infrastructure]({SITE}/infrastructure/): {", ".join(c["name"] for c in infra_shown)}
 - [FAQ]({SITE}/faq/): short answers generated from the data
+- [Comparisons]({SITE}/compare/): Bitcoin, Ethereum and Solana, two at a time
 
-## One page per chain
-""" + "".join(f"- [Is {c['name']} quantum safe?]({SITE}/chains/{c['id']}/) ([Markdown]({SITE}/chains/{c['id']}.md))\n" for c in chains_shown))
+## Key facts
+""" + "".join(f"- {f}\n" for f in pages.key_facts(R, I)))
 json.dump({"site": SITE + "/", "checked": checked, "author": {"name": "Adithya", "url": "https://x.com/adiihq"},
            "license": "CC BY 4.0", "chains": R, "infrastructure": I}, open("data.json", "w"), ensure_ascii=False, indent=1)
-open("sitemap.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{SITE}/</loc><lastmod>{built}</lastmod></url>
-  <url><loc>{SITE}/index.md</loc><lastmod>{built}</lastmod></url>
-  <url><loc>{SITE}/llms.txt</loc><lastmod>{built}</lastmod></url>
-  <url><loc>{SITE}/data.json</loc><lastmod>{built}</lastmod></url>
-  <url><loc>{SITE}/infrastructure/</loc><lastmod>{built}</lastmod></url>
-  <url><loc>{SITE}/faq/</loc><lastmod>{built}</lastmod></url>
-""" + "".join(f"  <url><loc>{SITE}/chains/{c['id']}/</loc><lastmod>{built}</lastmod></url>\n" for c in chains_shown) + """</urlset>
-""")
 # The checks a reader would do by eye. Run with --check URL to run them on the live site.
 def check(page, md, where):
     import html as H
@@ -134,23 +134,86 @@ def check(page, md, where):
     return not bad
 ok = check(page, full, "local")
 
-# Entity pages: /infrastructure/, /chains/{id}/, /faq/ (tools/pages.py)
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-import pages
-files, qa, _ = pages.build(v["html"], R, I, built)
+# Entity pages (tools/pages.py): /infrastructure/, /faq/, /chains/{id}/, /companies/..., /compare/...
+site = pages.build(v["html"], R, I)
+files = site["files"]
+for d in ("chains", "companies", "compare"):   # drop pages for rows that no longer have one
+    for base, _, names in os.walk(d):
+        for n in names:
+            rel = os.path.join(base, n)
+            if rel not in files: os.remove(rel); print("removed", rel)
 for rel, text in files.items():
     os.makedirs(os.path.dirname(rel) or ".", exist_ok=True)
     open(rel, "w").write(text)
+drawn = og.render(site["og"])
+print(f"og: {len(site['og'])} images, {drawn} redrawn")
+
+paged = site["paged"]
+open("llms.txt", "w").write(llms + f"""
+## Companies
+- [Crypto exchanges]({SITE}/companies/exchanges/): {", ".join(c["name"] for c in site["members"]["exchange"])}
+- [Crypto custodians]({SITE}/companies/custodians/): {", ".join(c["name"] for c in site["members"]["custodian"])}
+- [Crypto wallets]({SITE}/companies/wallets/): {", ".join(c["name"] for c in site["members"]["wallet"])}
+- [No public post-quantum plan]({SITE}/companies/no-public-plan/): {", ".join(c["name"] for c in site["noplan"])}
+
+## Comparisons
+""" + "".join(f"- [{n}]({SITE}/compare/{a}-vs-{b}/) ([Markdown]({SITE}/compare/{a}-vs-{b}.md))\n"
+              for a, b in pages.PAIRS for n in [f"{byid[a]['name']} vs {byid[b]['name']}"]) + """
+## One page per chain
+""" + "".join(f"- [Is {c['name']} quantum safe?]({SITE}/chains/{c['id']}/) ([Markdown]({SITE}/chains/{c['id']}.md))\n" for c in chains_shown) + """
+## One page per company with a public plan
+""" + "".join(f"- [{pages.co_question(c)}]({SITE}/companies/{c['id']}/) ([Markdown]({SITE}/companies/{c['id']}.md))\n" for c in paged))
+
+# lastmod is the checked date of the data a page shows (see tools/pages.py), never the build time
+lastmod = dict(site["pages"])
+order = ["", "infrastructure", "faq", "compare"]
+urls = [("", checked), ("index.md", checked), ("llms.txt", checked), ("data.json", checked)] + \
+       [(p, lastmod[p]) for p in order[1:]] + sorted((p, m) for p, m in lastmod.items() if p not in order)
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}/{p}{'/' if p and '.' not in p else ''}</loc><lastmod>{m}</lastmod></url>\n" for p, m in urls) + "</urlset>\n")
+
 def exists(p):
     p = p.lstrip("/")
     return os.path.isfile(p + "index.html" if p.endswith("/") or not p else p)
-probs = pages.check(files, R, I, qa, exists)
-home_links = sorted(set(re.findall(r'href="(/chains/[^"]+/)"', page)))
-if len(home_links) != len(R["chains"]): probs.append(f"home links to {len(home_links)} chain pages, expected {len(R['chains'])}")
+probs = pages.check(site, R, I, exists, og.size)
+probs += pages.check_page("index.html", page, exists)
+# the home rows link to every chain page, every company page and the no-plan page
+links = set(re.findall(r'href="(/(?:chains|companies)/[^"]+)"', page))
+want = {f"/chains/{c['id']}/" for c in R["chains"]} | {pages.co_href(c) for c in I["items"]}
+if want - links: probs.append(f"home has no link to {sorted(want - links)[:5]}")
+# Key facts: the page (app.js) and pages.key_facts() must say the same thing, word for word
+shown = [H.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r"<li>(.*?)</li>", re.search(r'<section class="keyfacts".*?</section>', page, re.S).group(0), re.S)]
+if shown != pages.key_facts(R, I): probs.append(f"key facts differ: page {shown} vs data {pages.key_facts(R, I)}")
+if "post-quantum readiness tracker" not in re.search(r'<section class="hero">.*?</section>', page, re.S).group(0): probs.append("hero lacks the category phrase")
+sm = open("sitemap.xml").read()
+for p, m in site["pages"]:
+    if f"<loc>{pages.url(p)}</loc><lastmod>{m}</lastmod>" not in sm: probs.append(f"sitemap lastmod for /{p} is not {m}")
+rb = open("robots.txt").read()
+for bot in "OAI-SearchBot ChatGPT-User GPTBot PerplexityBot Perplexity-User ClaudeBot Claude-SearchBot Claude-User Google-Extended Applebot-Extended Bingbot CCBot".split():
+    if f"User-agent: {bot}\n" not in rb: probs.append(f"robots.txt does not name {bot}")
+if re.search(r"^Disallow:\s*/", rb, re.M): probs.append("robots.txt disallows something")
+for f in ("favicon.ico", "assets/icon-32.png", "assets/icon-192.png", "site.webmanifest"):
+    if not os.path.isfile(f): probs.append("missing " + f)
 print(f"pages: {len(files)} files, " + ("all checks pass" if not probs else "FAILED:\n  " + "\n  ".join(probs)))
 ok = ok and not probs
+
+# --check URL: the same checks on a live host. Canonicals must name pqailivestatus.com whichever host serves them.
 if len(sys.argv) > 2 and sys.argv[1] == "--check":
-    import urllib.request
-    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "prerender-check"})).read().decode()
-    ok = check(get(sys.argv[2]), get(sys.argv[2].rstrip("/") + "/index.md"), sys.argv[2]) and ok
+    import urllib.request, urllib.error
+    base = sys.argv[2].rstrip("/")
+    def get(u):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "prerender-check"})).read().decode()
+        except urllib.error.HTTPError as x: return x.code
+    home = get(base + "/")
+    ok = check(home, get(base + "/index.md"), base) and ok if isinstance(home, str) else False
+    sample = ["chains/bitcoin", "companies/coinbase", "companies/cloudflare", "companies/exchanges", "companies/no-public-plan",
+              "compare/bitcoin-vs-ethereum", "compare", "infrastructure", "faq"]
+    for p in sample:
+        t = get(f"{base}/{p}/")
+        if not isinstance(t, str): print(f"  {base}/{p}/: HTTP {t} (not deployed yet?)"); ok = False; continue
+        bad = pages.check_page(p + "/index.html", t)
+        print(f"  {base}/{p}/: " + ("ok" if not bad else "FAILED: " + "; ".join(bad))); ok = ok and not bad
+    for p in ["chains/bitcoin.md", "companies/coinbase.md", "robots.txt", "favicon.ico", "site.webmanifest", "assets/og/home.png"]:
+        try: urllib.request.urlopen(urllib.request.Request(f"{base}/{p}", headers={"User-Agent": "prerender-check"})); print(f"  {base}/{p}: ok")
+        except urllib.error.HTTPError as x: print(f"  {base}/{p}: HTTP {x.code}"); ok = False
 sys.exit(0 if ok else 1)

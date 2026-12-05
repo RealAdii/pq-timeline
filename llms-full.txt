@@ -1,12 +1,23 @@
 # Post-quantum readiness tracker
 
-When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live today, the official target dates, and a source for every row.
+When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live, the official target dates, and a source for every row.
 
 - Website: https://pqailivestatus.com/
 - Data as JSON: https://pqailivestatus.com/data.json
 - Checked: 2026-12-04
 - A personal project by Adithya (https://x.com/adiihq). Corrections: DM on X.
 - Colours on the site: green means live now or officially targeted by the end of March 2027, red means later or no date.
+
+## Key facts
+
+- 2 of the 18 chains tracked have post-quantum signing live for users on mainnet: Bittensor and NEAR.
+- None of the 18 chains tracked is fully post-quantum yet.
+- 9 chains have a published date for being fully post-quantum, in date order: Starknet, Tempo, Zcash, NEAR, Solana, Stacks, XRP Ledger, Ethereum and Zama.
+- The first expected to be fully post-quantum are Starknet (Q1 2027, L1 target) and Tempo (Q1 2027).
+- 9 chains have no published date for being fully post-quantum: Avalanche, Bitcoin, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon and Sui.
+- 14 of the 53 infrastructure companies tracked have post-quantum cryptography live for customers, and 10 have no public plan.
+- None of the 6 crypto exchanges tracked has post-quantum cryptography live for customers.
+- Last updated 4 December 2026.
 
 ## When does each chain go post-quantum?
 

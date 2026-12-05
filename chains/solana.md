@@ -19,5 +19,6 @@ End of 2027, when consensus follows.
 
 - [Solana post-quantum plan](https://solana.com/news/solana-is-going-post-quantum)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/solana/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -14,7 +14,35 @@
       }
     },
     {
-      "src": "/(chains/[a-z0-9-]+|infrastructure|faq)",
+      "src": "/compare/(ethereum)-vs-(bitcoin)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/compare/bitcoin-vs-ethereum/"
+      }
+    },
+    {
+      "src": "/compare/(solana)-vs-(ethereum)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/compare/ethereum-vs-solana/"
+      }
+    },
+    {
+      "src": "/compare/(solana)-vs-(bitcoin)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/compare/bitcoin-vs-solana/"
+      }
+    },
+    {
+      "src": "/companies/?",
+      "status": 308,
+      "headers": {
+        "Location": "/infrastructure/"
+      }
+    },
+    {
+      "src": "/((?:chains|companies|compare)/[a-z0-9-]+|infrastructure|faq|compare)",
       "status": 308,
       "headers": {
         "Location": "/$1/"
@@ -58,7 +86,21 @@
       }
     },
     {
-      "src": "/chains/([a-z0-9-]+)/",
+      "src": "/assets/(fonts|logos)/(.*)",
+      "continue": true,
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "src": "/site\\.webmanifest",
+      "continue": true,
+      "headers": {
+        "Content-Type": "application/manifest+json; charset=utf-8"
+      }
+    },
+    {
+      "src": "/((?:chains|companies|compare)/[a-z0-9-]+)/",
       "has": [
         {
           "type": "header",
@@ -66,22 +108,22 @@
           "value": "(?=.*text/markdown).*"
         }
       ],
-      "dest": "/chains/$1.md",
+      "dest": "/$1.md",
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8",
         "Vary": "Accept"
       }
     },
     {
-      "src": "/chains/([a-z0-9-]+)/",
+      "src": "/((?:chains|companies|compare)/[a-z0-9-]+)/",
       "continue": true,
       "headers": {
-        "Link": "</chains/$1.md>; rel=\"alternate\"; type=\"text/markdown\"",
+        "Link": "</$1.md>; rel=\"alternate\"; type=\"text/markdown\"",
         "Vary": "Accept"
       }
     },
     {
-      "src": "/(chains/[a-z0-9-]+|infrastructure|faq)/",
+      "src": "/((?:chains|companies|compare)/[a-z0-9-]+|infrastructure|faq|compare)/",
       "dest": "/$1/index.html"
     },
     {

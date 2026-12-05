@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>og</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:70px 80px 60px;display:flex;flex-direction:column}
+.bar{width:72px;height:12px;background:var(--blue);margin-bottom:40px}
+.logos{display:flex;gap:14px;margin-bottom:34px}
+.logos img{width:68px;height:68px;border-radius:14px;object-fit:contain}
+.logos.many img{width:52px;height:52px;border-radius:11px}
+.card h1{font:400 66px/1.08 Newsreader,Georgia,serif;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance;max-width:1040px}
+.card .t{font:400 27px/1.42 Geist,system-ui,sans-serif;color:var(--sub);margin:26px 0 0;max-width:1020px;text-wrap:pretty;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.foot{margin-top:auto;display:flex;align-items:center;gap:14px;font:500 24px/1 Geist,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.foot img{width:44px;height:44px}
+.foot .tag{margin-left:auto;font:400 15px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--sub);background:none;padding:0}
+</style>
+</head><body>
+<div class="card" id="card"></div>
+<script>
+// Called by tools/og.py once per image: draw(spec) resolves when fonts and logos are ready.
+function draw(s) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const logos = (s.logos || []).map(u => `<img src="${esc(u)}" alt="">`).join("");
+  document.getElementById("card").innerHTML =
+    (logos ? `<div class="logos${s.logos.length > 2 ? " many" : ""}">${logos}</div>` : `<div class="bar"></div>`) +
+    `<h1>${esc(s.title)}</h1><p class="t">${esc(s.text)}</p>` +
+    `<div class="foot"><img src="/assets/computer.png" alt="">pqailivestatus.com<span class="tag">Post-quantum readiness tracker</span></div>`;
+  const imgs = [...document.images].map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; }));
+  return Promise.all([document.fonts.ready, ...imgs]).then(() => document.fonts.check("66px Newsreader") ? "ok" : "nofont");
+}
+</script>
+</body></html>

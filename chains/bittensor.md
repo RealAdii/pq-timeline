@@ -20,5 +20,6 @@ Validator consensus has no date.
 - [Bittensor Release 487](https://www.bittensor.com/releases/v487-upgrade)
 - [Opentensor Foundation on X](https://x.com/opentensor/status/2128791793793909058)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/bittensor/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).

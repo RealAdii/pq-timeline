@@ -1,0 +1,13 @@
+{
+  "name": "Post-Quantum Readiness Tracker",
+  "short_name": "PQ Tracker",
+  "description": "When each blockchain and each piece of crypto infrastructure goes post-quantum, with sources.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/computer.png", "sizes": "256x256", "type": "image/png"}
+  ]
+}

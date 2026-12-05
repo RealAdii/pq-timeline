@@ -20,5 +20,6 @@ No later than 2028.
 - [Ripple post-quantum roadmap](https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/)
 - [Ripple CEO on X](https://x.com/bgarlinghouse/status/2128639787938492692)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/xrpl/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).

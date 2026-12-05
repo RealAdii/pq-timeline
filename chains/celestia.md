@@ -20,5 +20,6 @@ Accounts are undated, and validator keys have no plan.
 - [Celestia post-quantum roadmap](https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/)
 - [Celestia on X](https://x.com/celestia/status/2128866970636624084)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/celestia/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).

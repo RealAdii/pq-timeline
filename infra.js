@@ -4,6 +4,7 @@ window.INFRA = {
     {
       "id": "cloudflare",
       "name": "Cloudflare",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange live since October 2022",
       "status": "live",
       "headlineKind": "live",
@@ -28,6 +29,7 @@ window.INFRA = {
     {
       "id": "aws",
       "name": "AWS",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange on major services",
       "status": "live",
       "headlineKind": "live",
@@ -52,6 +54,7 @@ window.INFRA = {
     {
       "id": "google-cloud",
       "name": "Google Cloud",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange default since October 2026",
       "status": "live",
       "headlineKind": "live",
@@ -76,6 +79,7 @@ window.INFRA = {
     {
       "id": "azure",
       "name": "Microsoft Azure",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange on Front Door",
       "status": "live",
       "headlineKind": "live",
@@ -100,6 +104,7 @@ window.INFRA = {
     {
       "id": "akamai",
       "name": "Akamai",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange live since August 2026",
       "status": "live",
       "headlineKind": "live",
@@ -124,6 +129,7 @@ window.INFRA = {
     {
       "id": "fastly",
       "name": "Fastly",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange live since April 2025",
       "status": "live",
       "headlineKind": "live",
@@ -148,6 +154,7 @@ window.INFRA = {
     {
       "id": "apple",
       "name": "Apple",
+      "category": ["big-tech"],
       "headline": "PQ iMessage and web connections live",
       "status": "live",
       "headlineKind": "live",
@@ -172,6 +179,7 @@ window.INFRA = {
     {
       "id": "google-chrome-android",
       "name": "Google Chrome and Android",
+      "category": ["big-tech"],
       "headline": "PQ key exchange on by default",
       "status": "live",
       "headlineKind": "live",
@@ -196,6 +204,7 @@ window.INFRA = {
     {
       "id": "firefox",
       "name": "Mozilla Firefox",
+      "category": ["cloud-web"],
       "headline": "PQ key exchange live since October 2024",
       "status": "live",
       "headlineKind": "live",
@@ -220,6 +229,7 @@ window.INFRA = {
     {
       "id": "signal",
       "name": "Signal",
+      "category": ["messaging"],
       "headline": "PQ key exchange live since September 2023",
       "status": "live",
       "headlineKind": "live",
@@ -244,6 +254,7 @@ window.INFRA = {
     {
       "id": "whatsapp",
       "name": "WhatsApp",
+      "category": ["messaging"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -264,6 +275,7 @@ window.INFRA = {
     {
       "id": "openssh",
       "name": "OpenSSH",
+      "category": ["other"],
       "headline": "PQ key exchange default since April 2025",
       "status": "live",
       "headlineKind": "live",
@@ -288,6 +300,7 @@ window.INFRA = {
     {
       "id": "coinbase",
       "name": "Coinbase",
+      "category": ["exchange", "custodian"],
       "headline": "PQ signing for custody being built",
       "status": "planned",
       "headlineKind": "none",
@@ -312,6 +325,7 @@ window.INFRA = {
     {
       "id": "binance",
       "name": "Binance",
+      "category": ["exchange"],
       "headline": "Speeding up its post-quantum roadmap",
       "status": "planned",
       "headlineKind": "none",
@@ -336,6 +350,7 @@ window.INFRA = {
     {
       "id": "kraken",
       "name": "Kraken",
+      "category": ["exchange"],
       "headline": "Preparing its own systems",
       "status": "planned",
       "headlineKind": "none",
@@ -360,6 +375,7 @@ window.INFRA = {
     {
       "id": "okx",
       "name": "OKX",
+      "category": ["exchange", "wallet"],
       "headline": "Preparing its exchange and wallet",
       "status": "planned",
       "headlineKind": "none",
@@ -384,6 +400,7 @@ window.INFRA = {
     {
       "id": "bybit",
       "name": "Bybit",
+      "category": ["exchange"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -408,6 +425,7 @@ window.INFRA = {
     {
       "id": "upbit",
       "name": "Upbit",
+      "category": ["exchange"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -432,6 +450,7 @@ window.INFRA = {
     {
       "id": "fireblocks",
       "name": "Fireblocks",
+      "category": ["custodian"],
       "headline": "PQ key exchange being built",
       "status": "in_progress",
       "headlineKind": "none",
@@ -456,6 +475,7 @@ window.INFRA = {
     {
       "id": "bitgo",
       "name": "BitGo",
+      "category": ["custodian"],
       "headline": "PQ signing in testing",
       "status": "in_progress",
       "headlineKind": "none",
@@ -480,6 +500,7 @@ window.INFRA = {
     {
       "id": "anchorage",
       "name": "Anchorage Digital",
+      "category": ["custodian"],
       "headline": "Stored keys are PQ, signing is not",
       "status": "in_progress",
       "headlineKind": "live",
@@ -504,6 +525,7 @@ window.INFRA = {
     {
       "id": "safe",
       "name": "Safe",
+      "category": ["wallet"],
       "headline": "Accounts can change signer, no PQ date",
       "status": "research",
       "headlineKind": "none",
@@ -528,6 +550,7 @@ window.INFRA = {
     {
       "id": "turnkey",
       "name": "Turnkey",
+      "category": ["wallet"],
       "headline": "Not post-quantum today",
       "status": "research",
       "headlineKind": "none",
@@ -552,6 +575,7 @@ window.INFRA = {
     {
       "id": "metamask",
       "name": "MetaMask",
+      "category": ["wallet"],
       "headline": "Preparing for post-quantum, no date",
       "status": "planned",
       "headlineKind": "none",
@@ -572,6 +596,7 @@ window.INFRA = {
     {
       "id": "ledger",
       "name": "Ledger",
+      "category": ["wallet"],
       "headline": "PQ chips and secure channel in 2027",
       "status": "in_progress",
       "headlineKind": "target",
@@ -596,6 +621,7 @@ window.INFRA = {
     {
       "id": "trezor",
       "name": "Trezor",
+      "category": ["wallet"],
       "headline": "PQ firmware checks on Safe 7",
       "status": "live",
       "headlineKind": "live",
@@ -620,6 +646,7 @@ window.INFRA = {
     {
       "id": "phantom",
       "name": "Phantom",
+      "category": ["wallet"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -644,6 +671,7 @@ window.INFRA = {
     {
       "id": "trust-wallet",
       "name": "Trust Wallet",
+      "category": ["wallet"],
       "headline": "Aligning with chain roadmaps, no date",
       "status": "research",
       "headlineKind": "none",
@@ -668,6 +696,7 @@ window.INFRA = {
     {
       "id": "ready",
       "name": "Ready",
+      "category": ["wallet"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -688,6 +717,7 @@ window.INFRA = {
     {
       "id": "circle",
       "name": "Circle",
+      "category": ["payments"],
       "headline": "Arc can check PQ signatures",
       "status": "in_progress",
       "headlineKind": "none",
@@ -712,6 +742,7 @@ window.INFRA = {
     {
       "id": "tether",
       "name": "Tether",
+      "category": ["payments"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -736,6 +767,7 @@ window.INFRA = {
     {
       "id": "visa",
       "name": "Visa",
+      "category": ["payments"],
       "headline": "Researching quantum-safe payments",
       "status": "research",
       "headlineKind": "none",
@@ -760,6 +792,7 @@ window.INFRA = {
     {
       "id": "mastercard",
       "name": "Mastercard",
+      "category": ["payments"],
       "headline": "Advises others, no date of its own",
       "status": "research",
       "headlineKind": "none",
@@ -784,6 +817,7 @@ window.INFRA = {
     {
       "id": "stripe",
       "name": "Stripe",
+      "category": ["payments"],
       "headline": "PQ key exchange by 31 December 2026",
       "status": "in_progress",
       "headlineKind": "target",
@@ -804,6 +838,7 @@ window.INFRA = {
     {
       "id": "swift",
       "name": "Swift",
+      "category": ["bank"],
       "headline": "PQ work underway, no date",
       "status": "in_progress",
       "headlineKind": "none",
@@ -828,6 +863,7 @@ window.INFRA = {
     {
       "id": "chainlink",
       "name": "Chainlink",
+      "category": ["infra"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -852,6 +888,7 @@ window.INFRA = {
     {
       "id": "layerzero",
       "name": "LayerZero",
+      "category": ["infra"],
       "headline": "Zero guardians sign with ML-DSA, CTO says",
       "status": "in_progress",
       "headlineKind": "none",
@@ -876,6 +913,7 @@ window.INFRA = {
     {
       "id": "wormhole",
       "name": "Wormhole",
+      "category": ["infra"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -900,6 +938,7 @@ window.INFRA = {
     {
       "id": "infura",
       "name": "Infura",
+      "category": ["infra"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -924,6 +963,7 @@ window.INFRA = {
     {
       "id": "alchemy",
       "name": "Alchemy",
+      "category": ["infra"],
       "headline": "PQ key exchange on some services",
       "status": "in_progress",
       "headlineKind": "live",
@@ -948,6 +988,7 @@ window.INFRA = {
     {
       "id": "quicknode",
       "name": "QuickNode",
+      "category": ["infra"],
       "headline": "No public post-quantum plan found",
       "status": "no_public_plan",
       "headlineKind": "none",
@@ -972,6 +1013,7 @@ window.INFRA = {
     {
       "id": "lido",
       "name": "Lido",
+      "category": ["infra"],
       "headline": "Backs Ethereum's 2027 goal",
       "status": "planned",
       "headlineKind": "none",
@@ -996,6 +1038,7 @@ window.INFRA = {
     {
       "id": "eigenlayer",
       "name": "EigenLayer",
+      "category": ["infra"],
       "headline": "Public research, no migration plan",
       "status": "research",
       "headlineKind": "none",
@@ -1020,6 +1063,7 @@ window.INFRA = {
     {
       "id": "lets-encrypt",
       "name": "Let's Encrypt",
+      "category": ["cloud-web"],
       "headline": "PQ certificates aimed for February 2027",
       "status": "planned",
       "headlineKind": "target",
@@ -1044,6 +1088,7 @@ window.INFRA = {
     {
       "id": "digicert",
       "name": "DigiCert",
+      "category": ["cloud-web"],
       "headline": "PQ private certificates available",
       "status": "in_progress",
       "headlineKind": "target",
@@ -1068,6 +1113,7 @@ window.INFRA = {
     {
       "id": "thales",
       "name": "Thales",
+      "category": ["other"],
       "headline": "PQ hardware available",
       "status": "live",
       "headlineKind": "live",
@@ -1092,6 +1138,7 @@ window.INFRA = {
     {
       "id": "yubico",
       "name": "Yubico",
+      "category": ["other"],
       "headline": "PQ YubiKey in public beta",
       "status": "in_progress",
       "headlineKind": "none",
@@ -1116,6 +1163,7 @@ window.INFRA = {
     {
       "id": "okta",
       "name": "Okta",
+      "category": ["other"],
       "headline": "PQ key exchange being built",
       "status": "planned",
       "headlineKind": "none",
@@ -1140,6 +1188,7 @@ window.INFRA = {
     {
       "id": "1password",
       "name": "1Password",
+      "category": ["other"],
       "headline": "PQ connections live since September 2026",
       "status": "live",
       "headlineKind": "live",
@@ -1164,6 +1213,7 @@ window.INFRA = {
     {
       "id": "succinct",
       "name": "Succinct",
+      "category": ["infra"],
       "headline": "Next version aims to be hash-based",
       "status": "planned",
       "headlineKind": "none",
@@ -1188,6 +1238,7 @@ window.INFRA = {
     {
       "id": "risc-zero",
       "name": "RISC Zero",
+      "category": ["infra"],
       "headline": "Proofs are PQ, on-chain checks are not",
       "status": "in_progress",
       "headlineKind": "none",
@@ -1212,6 +1263,7 @@ window.INFRA = {
     {
       "id": "espresso",
       "name": "Espresso",
+      "category": ["infra"],
       "headline": "PQ consensus on mainnet in Q1 2027",
       "status": "planned",
       "headlineKind": "target",
@@ -1236,6 +1288,7 @@ window.INFRA = {
     {
       "id": "openzeppelin",
       "name": "OpenZeppelin",
+      "category": ["infra"],
       "headline": "Experimental PQ accounts, not audited",
       "status": "in_progress",
       "headlineKind": "none",

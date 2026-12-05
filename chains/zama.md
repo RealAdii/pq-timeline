@@ -20,5 +20,6 @@ December 2029, because it settles on Ethereum.
 - [Zama post-quantum roadmap](https://www.zama.org/post/zamas-post-quantum-roadmap)
 - [Zama on X](https://x.com/zama/status/2128877370782220360)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/zama/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).

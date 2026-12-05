@@ -21,5 +21,6 @@ December 2029 on the full roadmap.
 - [Ethereum roadmap (lists 2029 for full protection)](https://ethereum.org/roadmap/security/quantum-resistance/)
 - [Ethereum Foundation on X, 2 Dec 2026](https://x.com/ethereumfndn/status/2128199550837948711)
 
+Last updated: 2026-12-04
 Page: https://pqailivestatus.com/chains/ethereum/
 From the post-quantum readiness tracker at https://pqailivestatus.com/, a personal project by Adithya (https://x.com/adiihq).
