@@ -9,6 +9,27 @@ Every row has a status, a date and at least one source link. Dates are the ones 
 - [Everything as JSON](https://pqailivestatus.com/data.json): the raw data behind the page
 - [Full text for LLMs](https://pqailivestatus.com/llms-full.txt): same as index.md
 
-## Lists
-- [Chains](https://pqailivestatus.com/#chains): Starknet, Ethereum, Bitcoin, Zcash, Solana, NEAR, Tempo, Stacks, XRP Ledger, Zama, Avalanche, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon, Sui
-- [Infrastructure](https://pqailivestatus.com/#infrastructure): Binance, BitGo, Bybit, Chainlink, Circle, Coinbase, EigenLayer, Trezor, Espresso, Ledger, Alchemy, Anchorage Digital, Fireblocks, Infura, Kraken, LayerZero, Lido, MetaMask, OKX, OpenZeppelin, Phantom, QuickNode, Ready, RISC Zero, Safe, Succinct, Tether, Trust Wallet, Turnkey, Upbit, Wormhole, 1Password, Akamai, Apple, AWS, Cloudflare, Fastly, Google Chrome and Android, Google Cloud, Microsoft Azure, Mozilla Firefox, OpenSSH, Signal, Thales, DigiCert, Let's Encrypt, Stripe, Mastercard, Okta, Swift, Visa, WhatsApp, Yubico
+## Pages
+- [Chains, all on one timeline](https://pqailivestatus.com/): Starknet, Ethereum, Bitcoin, Zcash, Solana, NEAR, Tempo, Stacks, XRP Ledger, Zama, Avalanche, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon, Sui
+- [Infrastructure](https://pqailivestatus.com/infrastructure/): Binance, BitGo, Bybit, Chainlink, Circle, Coinbase, EigenLayer, Trezor, Espresso, Ledger, Alchemy, Anchorage Digital, Fireblocks, Infura, Kraken, LayerZero, Lido, MetaMask, OKX, OpenZeppelin, Phantom, QuickNode, Ready, RISC Zero, Safe, Succinct, Tether, Trust Wallet, Turnkey, Upbit, Wormhole, 1Password, Akamai, Apple, AWS, Cloudflare, Fastly, Google Chrome and Android, Google Cloud, Microsoft Azure, Mozilla Firefox, OpenSSH, Signal, Thales, DigiCert, Let's Encrypt, Stripe, Mastercard, Okta, Swift, Visa, WhatsApp, Yubico
+- [FAQ](https://pqailivestatus.com/faq/): short answers generated from the data
+
+## One page per chain
+- [Is Starknet quantum safe?](https://pqailivestatus.com/chains/starknet/) ([Markdown](https://pqailivestatus.com/chains/starknet.md))
+- [Is Ethereum quantum safe?](https://pqailivestatus.com/chains/ethereum/) ([Markdown](https://pqailivestatus.com/chains/ethereum.md))
+- [Is Bitcoin quantum safe?](https://pqailivestatus.com/chains/bitcoin/) ([Markdown](https://pqailivestatus.com/chains/bitcoin.md))
+- [Is Zcash quantum safe?](https://pqailivestatus.com/chains/zcash/) ([Markdown](https://pqailivestatus.com/chains/zcash.md))
+- [Is Solana quantum safe?](https://pqailivestatus.com/chains/solana/) ([Markdown](https://pqailivestatus.com/chains/solana.md))
+- [Is NEAR quantum safe?](https://pqailivestatus.com/chains/near/) ([Markdown](https://pqailivestatus.com/chains/near.md))
+- [Is Tempo quantum safe?](https://pqailivestatus.com/chains/tempo/) ([Markdown](https://pqailivestatus.com/chains/tempo.md))
+- [Is Stacks quantum safe?](https://pqailivestatus.com/chains/stacks/) ([Markdown](https://pqailivestatus.com/chains/stacks.md))
+- [Is XRP Ledger quantum safe?](https://pqailivestatus.com/chains/xrpl/) ([Markdown](https://pqailivestatus.com/chains/xrpl.md))
+- [Is Zama quantum safe?](https://pqailivestatus.com/chains/zama/) ([Markdown](https://pqailivestatus.com/chains/zama.md))
+- [Is Avalanche quantum safe?](https://pqailivestatus.com/chains/avalanche/) ([Markdown](https://pqailivestatus.com/chains/avalanche.md))
+- [Is Bittensor quantum safe?](https://pqailivestatus.com/chains/bittensor/) ([Markdown](https://pqailivestatus.com/chains/bittensor.md))
+- [Is BNB Chain quantum safe?](https://pqailivestatus.com/chains/bnb/) ([Markdown](https://pqailivestatus.com/chains/bnb.md))
+- [Is Cardano quantum safe?](https://pqailivestatus.com/chains/cardano/) ([Markdown](https://pqailivestatus.com/chains/cardano.md))
+- [Is Celestia quantum safe?](https://pqailivestatus.com/chains/celestia/) ([Markdown](https://pqailivestatus.com/chains/celestia.md))
+- [Is Hyperliquid quantum safe?](https://pqailivestatus.com/chains/hyperliquid/) ([Markdown](https://pqailivestatus.com/chains/hyperliquid.md))
+- [Is Polygon quantum safe?](https://pqailivestatus.com/chains/polygon/) ([Markdown](https://pqailivestatus.com/chains/polygon.md))
+- [Is Sui quantum safe?](https://pqailivestatus.com/chains/sui/) ([Markdown](https://pqailivestatus.com/chains/sui.md))

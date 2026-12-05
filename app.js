@@ -83,6 +83,14 @@
 
   const sentence = t => t[0] + t.slice(1).toLowerCase();   // ONE COMPANY becomes One company
 
+  // Chains have their own page; a small link to it sits under the sources
+  function page(c) {
+    if (c.control) return null;
+    const a = el("a", "more", "Is " + c.name + " quantum safe? \u2192");
+    a.href = "/chains/" + c.id + "/";
+    return a;
+  }
+
   // Opened row: what runs now, what is next, and one or two sources
   function detail(c) {
     const links = el("p", "links", ...c.links.map(l => {
@@ -95,7 +103,7 @@
       c.next ? el("div", "", el("h3", "mono sub", "Next"), el("p", "", c.next)) : null,
       c.missing ? el("div", "", el("h3", "mono sub", "Fully post-quantum"), el("p", "", c.missing)) : null,
       c.control ? el("div", "", el("h3", "mono sub", "Who can stop it"), el("p", "", sentence(c.control))) : null,
-      el("div", "", el("h3", "mono sub", c.links.length > 1 ? "Sources" : "Source"), links));
+      el("div", "", el("h3", "mono sub", c.links.length > 1 ? "Sources" : "Source"), links, page(c)));
   }
 
   // The first six are in an order we chose. The rest follow by full date. R.orderRule says so on the page.

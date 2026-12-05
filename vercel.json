@@ -1,14 +1,104 @@
 {
   "routes": [
-    { "src": "/(.*)", "has": [{ "type": "host", "value": "www.pqailivestatus.com" }], "status": 308, "headers": { "Location": "https://pqailivestatus.com/$1" } },
-    { "src": "/(.*)", "has": [{ "type": "host", "value": "pq-timeline.vercel.app" }], "status": 308, "headers": { "Location": "https://pqailivestatus.com/$1" } },
-    { "src": "/", "has": [{ "type": "header", "key": "accept", "value": "(?=.*text/markdown).*" }],
-      "dest": "/index.md", "headers": { "Content-Type": "text/markdown; charset=utf-8", "Vary": "Accept" } },
-    { "src": "/", "continue": true, "headers": {
-      "Link": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </data.json>; rel=\"alternate\"; type=\"application/json\"",
-      "Vary": "Accept" } },
-    { "src": "/(.*)\\.md", "continue": true, "headers": { "Content-Type": "text/markdown; charset=utf-8" } },
-    { "src": "/(llms|llms-full)\\.txt", "continue": true, "headers": { "Content-Type": "text/plain; charset=utf-8" } },
-    { "handle": "filesystem" }
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pqailivestatus.com"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://pqailivestatus.com/$1"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "pq-timeline.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://pqailivestatus.com/$1"
+      }
+    },
+    {
+      "src": "/(chains/[a-z0-9-]+|infrastructure|faq)",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/"
+      }
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?=.*text/markdown).*"
+        }
+      ],
+      "dest": "/index.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      }
+    },
+    {
+      "src": "/",
+      "continue": true,
+      "headers": {
+        "Link": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </data.json>; rel=\"alternate\"; type=\"application/json\"",
+        "Vary": "Accept"
+      }
+    },
+    {
+      "src": "/(.*)\\.md",
+      "continue": true,
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8"
+      }
+    },
+    {
+      "src": "/(llms|llms-full)\\.txt",
+      "continue": true,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "src": "/chains/([a-z0-9-]+)/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?=.*text/markdown).*"
+        }
+      ],
+      "dest": "/chains/$1.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      }
+    },
+    {
+      "src": "/chains/([a-z0-9-]+)/",
+      "continue": true,
+      "headers": {
+        "Link": "</chains/$1.md>; rel=\"alternate\"; type=\"text/markdown\"",
+        "Vary": "Accept"
+      }
+    },
+    {
+      "src": "/(chains/[a-z0-9-]+|infrastructure|faq)/",
+      "dest": "/$1/index.html"
+    },
+    {
+      "handle": "filesystem"
+    }
   ]
 }

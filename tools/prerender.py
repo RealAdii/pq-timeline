@@ -63,7 +63,7 @@ ld = {
        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data.json"},
        {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": SITE + "/index.md"}]},
     {"@type": "ItemList", "name": "Blockchains, in the order shown", "numberOfItems": len(R["chains"]),
-     "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c["name"], "url": f"{SITE}/#{c['id']}"}
+     "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c["name"], "url": f"{SITE}/chains/{c['id']}/"}
                          for i, c in enumerate(chains_shown)]},
   ]}
 page = re.sub(r'\n?<script type="application/ld\+json">.*?</script>', "", v["html"], flags=re.S)
@@ -95,10 +95,13 @@ Every row has a status, a date and at least one source link. Dates are the ones 
 - [Everything as JSON]({SITE}/data.json): the raw data behind the page
 - [Full text for LLMs]({SITE}/llms-full.txt): same as index.md
 
-## Lists
-- [Chains]({SITE}/#chains): {", ".join(c["name"] for c in chains_shown)}
-- [Infrastructure]({SITE}/#infrastructure): {", ".join(c["name"] for c in infra_shown)}
-""")
+## Pages
+- [Chains, all on one timeline]({SITE}/): {", ".join(c["name"] for c in chains_shown)}
+- [Infrastructure]({SITE}/infrastructure/): {", ".join(c["name"] for c in infra_shown)}
+- [FAQ]({SITE}/faq/): short answers generated from the data
+
+## One page per chain
+""" + "".join(f"- [Is {c['name']} quantum safe?]({SITE}/chains/{c['id']}/) ([Markdown]({SITE}/chains/{c['id']}.md))\n" for c in chains_shown))
 json.dump({"site": SITE + "/", "checked": checked, "author": {"name": "Adithya", "url": "https://x.com/adiihq"},
            "license": "CC BY 4.0", "chains": R, "infrastructure": I}, open("data.json", "w"), ensure_ascii=False, indent=1)
 open("sitemap.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -107,7 +110,9 @@ open("sitemap.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>{SITE}/index.md</loc><lastmod>{built}</lastmod></url>
   <url><loc>{SITE}/llms.txt</loc><lastmod>{built}</lastmod></url>
   <url><loc>{SITE}/data.json</loc><lastmod>{built}</lastmod></url>
-</urlset>
+  <url><loc>{SITE}/infrastructure/</loc><lastmod>{built}</lastmod></url>
+  <url><loc>{SITE}/faq/</loc><lastmod>{built}</lastmod></url>
+""" + "".join(f"  <url><loc>{SITE}/chains/{c['id']}/</loc><lastmod>{built}</lastmod></url>\n" for c in chains_shown) + """</urlset>
 """)
 # The checks a reader would do by eye. Run with --check URL to run them on the live site.
 def check(page, md, where):
@@ -128,6 +133,22 @@ def check(page, md, where):
     print(f"{where}: {rows} rows, " + ("all checks pass" if not bad else "FAILED: " + "; ".join(bad)))
     return not bad
 ok = check(page, full, "local")
+
+# Entity pages: /infrastructure/, /chains/{id}/, /faq/ (tools/pages.py)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import pages
+files, qa, _ = pages.build(v["html"], R, I, built)
+for rel, text in files.items():
+    os.makedirs(os.path.dirname(rel) or ".", exist_ok=True)
+    open(rel, "w").write(text)
+def exists(p):
+    p = p.lstrip("/")
+    return os.path.isfile(p + "index.html" if p.endswith("/") or not p else p)
+probs = pages.check(files, R, I, qa, exists)
+home_links = sorted(set(re.findall(r'href="(/chains/[^"]+/)"', page)))
+if len(home_links) != len(R["chains"]): probs.append(f"home links to {len(home_links)} chain pages, expected {len(R['chains'])}")
+print(f"pages: {len(files)} files, " + ("all checks pass" if not probs else "FAILED:\n  " + "\n  ".join(probs)))
+ok = ok and not probs
 if len(sys.argv) > 2 and sys.argv[1] == "--check":
     import urllib.request
     get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "prerender-check"})).read().decode()
