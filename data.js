@@ -47,12 +47,12 @@ window.READINESS = {
       "ticker": "ZEC",
       "status": "planned",
       "headline": "Zakura: Bonsai signatures within weeks",
-      "fullKind": "none",
-      "fullDate": null,
-      "fullPrecision": null,
-      "fullLabel": "No date",
+      "fullKind": "target",
+      "fullDate": "2027-06-30",
+      "fullPrecision": "half_year",
+      "fullLabel": "By Q1/Q2 2027",
       "now": "Zakura plans Bonsai signatures for the transparent pool, targeted for December 2026.",
-      "missing": "No date for shielded proofs.",
+      "missing": "By Q1/Q2 2027.",
       "links": [
         {
           "title": "Zcash on X",
