@@ -44,6 +44,7 @@ byid = {c["id"]: c for c in R["chains"]} | {"infra-" + c["id"]: c for c in I["it
 chains_shown = [byid[i] for i in shown if not i.startswith("infra-")]
 infra_shown = [byid[i] for i in shown if i.startswith("infra-")]
 checked = max(R["checked"], I["checked"])
+built = date.today().isoformat()   # when the files last changed; "checked" is when the facts were checked
 
 # JSON-LD: what the page is, who made it, where the data lives
 ld = {
@@ -56,7 +57,7 @@ ld = {
      "name": "Post-quantum readiness of blockchains and crypto infrastructure",
      "description": f"When each of {len(R['chains'])} blockchains and {len(I['items'])} infrastructure companies (exchanges, custodians, wallets, banks, big tech) goes post-quantum: what is live today, the official target dates, and sources for each.",
      "keywords": ["post-quantum", "quantum readiness", "quantum resistant blockchain", "post-quantum cryptography", "Bitcoin quantum", "Ethereum quantum", "crypto exchanges post-quantum"],
-     "creator": {"@id": SITE + "/#adithya"}, "dateModified": checked, "isAccessibleForFree": True,
+     "creator": {"@id": SITE + "/#adithya"}, "dateModified": built, "isAccessibleForFree": True,
      "license": "https://creativecommons.org/licenses/by/4.0/",
      "distribution": [
        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data.json"},
@@ -102,12 +103,33 @@ json.dump({"site": SITE + "/", "checked": checked, "author": {"name": "Adithya",
            "license": "CC BY 4.0", "chains": R, "infrastructure": I}, open("data.json", "w"), ensure_ascii=False, indent=1)
 open("sitemap.xml", "w").write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{SITE}/</loc><lastmod>{checked}</lastmod></url>
-  <url><loc>{SITE}/index.md</loc><lastmod>{checked}</lastmod></url>
-  <url><loc>{SITE}/llms.txt</loc><lastmod>{checked}</lastmod></url>
-  <url><loc>{SITE}/data.json</loc><lastmod>{checked}</lastmod></url>
+  <url><loc>{SITE}/</loc><lastmod>{built}</lastmod></url>
+  <url><loc>{SITE}/index.md</loc><lastmod>{built}</lastmod></url>
+  <url><loc>{SITE}/llms.txt</loc><lastmod>{built}</lastmod></url>
+  <url><loc>{SITE}/data.json</loc><lastmod>{built}</lastmod></url>
 </urlset>
 """)
-rows = page.count('<details class="chain"')
-print(f"index.html: {rows} rows prerendered; index.md {len(full)} chars; data.json written")
-if rows != len(R["chains"]) + len(I["items"]): sys.exit("row count mismatch")
+# The checks a reader would do by eye. Run with --check URL to run them on the live site.
+def check(page, md, where):
+    import html as H
+    text = H.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", "", page, flags=re.S)))
+    bad = []
+    rows = page.count('<details class="chain"')
+    if rows != len(R["chains"]) + len(I["items"]): bad.append(f"{rows} rows, expected {len(R['chains']) + len(I['items'])}")
+    for c in R["chains"] + I["items"]:
+        if c["name"] not in text: bad.append("missing name " + c["name"])
+        if not any(l["url"] in page for l in c["links"]): bad.append("no source for " + c["name"])
+        if c["name"] not in md: bad.append("index.md missing " + c["name"])
+    for ch in "\u2014\u2013": 
+        if ch in text or ch in md: bad.append("dash found")
+    if re.search(r"needs JavaScript", text): bad.append("noscript claim")
+    for leak in [r"\*\*\w", r"\]\(http", r"^#+ ", r"\| ---"]:
+        if re.search(leak, text, re.M): bad.append("leaked markdown " + leak)
+    print(f"{where}: {rows} rows, " + ("all checks pass" if not bad else "FAILED: " + "; ".join(bad)))
+    return not bad
+ok = check(page, full, "local")
+if len(sys.argv) > 2 and sys.argv[1] == "--check":
+    import urllib.request
+    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "prerender-check"})).read().decode()
+    ok = check(get(sys.argv[2]), get(sys.argv[2].rstrip("/") + "/index.md"), sys.argv[2]) and ok
+sys.exit(0 if ok else 1)
