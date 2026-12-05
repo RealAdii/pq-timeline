@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does each chain go post-quantum?</title>
+<meta name="description" content="What Bitcoin, Ethereum, Solana and other chains have live today against quantum attacks, and the dates they have given for the rest. With sources.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://pq-timeline.vercel.app/">
+<meta property="og:url" content="https://pq-timeline.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When does each chain go post-quantum?">
+<meta property="og:description" content="What each chain has live today, and the dates it has given for the rest. With sources.">
+<meta property="og:image" content="https://pq-timeline.vercel.app/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When does each chain go post-quantum?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pq-timeline.vercel.app/assets/share.png">
+<link rel="icon" type="image/png" href="assets/computer.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell" id="top">
+  <main>
+    <section class="hero">
+      <h1>When does each chain go post-quantum?</h1>
+      <p>What each chain has live today, and the date it has set for the rest.</p>
+      <p class="by">A personal project by <a href="https://x.com/adiihq">Adithya</a>, based on posts by <a href="https://x.com/0xstark/status/2128858614626766960">Josh Stark</a> and <a href="https://x.com/binji_x/status/2128872332823257295">binji</a>.</p>
+      <div class="actions">
+      <div class="tabs" role="tablist" aria-label="Comparison" hidden>
+        <button type="button" role="tab" id="tab-chains" aria-controls="chains" aria-selected="true">Chains</button>
+        <button type="button" role="tab" id="tab-infrastructure" aria-controls="infrastructure" aria-selected="false" tabindex="-1">Infrastructure</button>
+      </div>
+        <button type="button" class="copy"><span>copy.md</span></button>
+      </div>
+      <div class="corners" hidden><span id="count"></span><span class="checked"></span></div>
+    </section>
+
+    <section class="list" id="list" aria-label="Comparison">
+      <div id="chains" role="tabpanel" aria-labelledby="tab-chains">
+        <div class="box"><div class="row-grid head"><span class="mono">Chain</span><div class="years"></div><span class="mono">User signatures</span></div><div class="rows"></div></div>
+        <div class="notes">
+          <p class="full">The dates show when a chain is targeted to be fully post-quantum. "Signing live" covers user signatures only. Starknet's date is for its new L1.</p>
+          <details class="how"><summary>How to read this</summary><p class="rules"></p><p class="order"></p></details>
+        </div>
+      </div>
+      <div id="infrastructure" role="tabpanel" aria-labelledby="tab-infrastructure" hidden>
+        <div class="box"><div class="row-grid head"><span class="mono">Company</span><div class="years"></div><span class="mono">Status</span></div><div class="rows"></div></div>
+        <div class="notes">
+          <div class="view"><h2 class="mono sub">My view</h2><p>People are often easier to attack than code. A service run by one company can be stopped by pressuring a few people. A network that is both decentralized and post-quantum, which is what Ethereum is working towards, has no single company to pressure. This builds on <a href="https://x.com/binji_x/status/2128872332823257295">binji's post</a>.</p></div>
+          <details class="how"><summary>How to read this</summary><p class="rules"></p><p class="order"></p></details>
+        </div>
+      </div>
+      <noscript><p>This page needs JavaScript to show the chains.</p></noscript>
+      <footer class="notes">
+        <div class="note"><h2 class="mono sub">A note from me</h2><p class="made">This is a personal project. <a href="https://x.com/0xstark/status/2128858614626766960">Josh Stark</a> posted about wanting a quantum-readiness tracker, and <a href="https://x.com/binji_x/status/2128872332823257295">binji</a> replied that it should cover infrastructure too. I just wanted to bring it to life. Some of the information could be wrong. If you spot a mistake, please <a href="https://x.com/adiihq">DM me</a> and I'll fix it.</p></div>
+        <p class="checked"></p>
+      </footer>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="infra.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

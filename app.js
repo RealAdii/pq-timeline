@@ -1,0 +1,210 @@
+(() => {
+  const R = window.READINESS, I = window.INFRA;
+  const START = Date.UTC(2026, 0, 1), END = Date.UTC(2030, 0, 1);
+  const YEARS = [2026, 2027, 2028, 2029];
+  const LABEL = { live: "Signing live", in_progress: "In progress", planned: "Planned", research: "Research", no_public_plan: "No plan found", not_established: "Not established" };
+  const pct = t => (t - START) / (END - START) * 100;
+  const ms = iso => Date.parse(iso + "T00:00:00Z");
+  const day = iso => /^\d{4}-\d\d-\d\d$/.test(iso || "")
+    ? new Date(ms(iso)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : iso;
+
+  function el(tag, cls, ...kids) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    n.append(...kids.filter(k => k != null && k !== ""));
+    return n;
+  }
+  // Chains show the date everything is post-quantum, not only user signatures. Services have one date.
+  const when = c => c.control
+    ? { kind: c.headlineKind, end: c.sortDate, precision: c.datePrecision, label: c.dateLabel }
+    : { kind: c.fullKind, end: c.fullDate, precision: c.fullPrecision, label: c.fullLabel };
+  // Same rule for every row: live already, or an official target by the end of March 2027
+  const byMarch = w => w.kind === "live" || (w.kind === "target" && w.end <= "2027-03-31");
+  const tone = w => byMarch(w) ? "yes" : w.label === "Not established" ? "unknown" : "no";
+  const label = (c, s) => (c.control && s === "live" ? "Live" : LABEL[s]) || s;   // "Signing live" is only true of chains
+  const status = (c, s = c.status) => el("span", "st " + s, label(c, s));
+  const date = c => {
+    const w = when(c);
+    if (w.kind !== "live") return w.label;
+    return w.end ? "Since " + w.label : c.control && c.status !== "live" ? "Partly live" : "Live";
+  };
+
+  function years(title) {
+    const d = el("div", "years mono", title ? el("b", "", title) : null);
+    YEARS.forEach(y => { const s = el("span", "", String(y)); s.style.left = pct(Date.UTC(y, 0, 1)) + "%"; s.setAttribute("aria-hidden", "true"); d.append(s); });
+    return d;
+  }
+
+  // The end date is the last day of the period the source names, so the bar runs back from it.
+  function track(c, checked) {
+    const w = when(c), t = el("div", "track " + tone(w));
+    YEARS.forEach(y => { const g = el("i"); g.style.left = pct(Date.UTC(y, 0, 1)) + "%"; t.append(g); });
+    const now = pct(ms(checked)), today = el("i", "now");
+    today.style.left = now + "%";
+    t.append(today);
+
+    const label = el("span", "", date(c)), mark = el("b");
+    if (w.kind === "none") { label.className = "none"; label.style.left = `calc(${now}% + 8px)`; t.append(label); return t; }
+
+    let from, to;
+    if (w.kind === "live") {
+      mark.className = "solid";
+      to = now; from = w.end ? pct(ms(w.end)) : now;
+      if (from < 0) { from = 0; mark.classList.add("earlier"); }   // started before the axis
+    } else {
+      const end = new Date(ms(w.end) + 864e5), start = new Date(end);
+      const months = { month: 1, quarter: 3, half_year: 6, year: 12 }[w.precision] || 0;
+      start.setUTCMonth(start.getUTCMonth() - months);
+      from = pct(+start); to = pct(+end);
+      if (from >= 100) {           // past the end of the axis
+        label.textContent = w.label + " →";
+        label.style.right = "0";
+        t.append(label); return t;
+      }
+    }
+    if (to - from < .5) { mark.classList.add("dot"); mark.style.left = to + "%"; }
+    else { mark.style.left = from + "%"; mark.style.width = (to - from) + "%"; }
+    if (to > 60) {
+      label.style.right = `calc(${100 - from}% + 4px)`;
+      label.style.textAlign = "right";
+      if (from > now) label.style.maxWidth = `calc(${from - now}% - 8px)`;   // stay clear of the today line
+    }
+    else label.style.left = `calc(${to}% + 10px)`;
+    t.append(mark, label);
+    if (c.milestone) {   // an earlier step before the full date, e.g. Ethereum's end of 2027 upgrade
+      const x = pct(ms(c.milestone.date) + 864e5), m = el("b", "dot"), l = el("span", "ms", c.milestone.label);
+      m.style.left = x + "%";
+      l.style.right = `calc(${100 - x}% + 8px)`; l.style.textAlign = "right";
+      l.style.maxWidth = `calc(${x - now}% - 10px)`;
+      t.append(m, l);
+    }
+    return t;
+  }
+
+  const sentence = t => t[0] + t.slice(1).toLowerCase();   // ONE COMPANY becomes One company
+
+  // Opened row: what runs now, what is next, and one or two sources
+  function detail(c) {
+    const links = el("p", "links", ...c.links.map(l => {
+      const a = el("a", "", l.title);
+      a.href = l.url; a.rel = "noopener";
+      return a;
+    }));
+    return el("div", "detail" + (c.control ? " four" : ""),
+      el("div", "", el("h3", "mono sub", c.control ? "Now" : "Latest"), el("p", "", c.now)),
+      c.next ? el("div", "", el("h3", "mono sub", "Next"), el("p", "", c.next)) : null,
+      c.missing ? el("div", "", el("h3", "mono sub", "Fully post-quantum"), el("p", "", c.missing)) : null,
+      c.control ? el("div", "", el("h3", "mono sub", "Who can stop it"), el("p", "", sentence(c.control))) : null,
+      el("div", "", el("h3", "mono sub", c.links.length > 1 ? "Sources" : "Source"), links));
+  }
+
+  // The first six are in an order we chose. The rest follow by full date. R.orderRule says so on the page.
+  const FIRST = ["starknet", "zcash", "near", "solana", "ethereum", "bitcoin"];
+  const rank = c => { const i = FIRST.indexOf(c.id); return i < 0 ? FIRST.length : i; };
+  const KIND = { live: 0, target: 1, none: 2 };
+  const order = (a, b) => rank(a) - rank(b) || KIND[a.fullKind] - KIND[b.fullKind]
+    || (a.fullDate || "9999").localeCompare(b.fullDate || "9999")
+    || a.name.localeCompare(b.name);
+
+  function tag(c) {
+    return c.scheme ? el("span", "tag mono " + c.scheme.type, c.scheme.label) : null;
+  }
+  function line(c) {
+    const i = c.accent ? c.headline.indexOf(c.accent) : -1;
+    if (i < 0) return el("div", "line", c.headline);
+    return el("div", "line", c.headline.slice(0, i), el("span", "soon", c.accent), c.headline.slice(i + c.accent.length));
+  }
+  function logo(c) {
+    const i = el("img", "logo");
+    i.alt = ""; i.width = i.height = 32; i.loading = "lazy"; i.src = "assets/logos/" + c.id + ".png";
+    return i;
+  }
+  function row(c, checked) {
+    const sum = el("summary", "row-grid",
+      el("div", "who", logo(c), el("div", "", el("div", "name", el("span", "", c.name), el("span", "meta", tag(c))), line(c))),
+      track(c, checked), status(c));
+    const d = el("details", "chain", sum, detail(c));
+    d.id = (c.control ? "infra-" : "") + c.id;
+    return d;
+  }
+
+  // The two lists
+  const group = c => c.status === "live" ? 0 : c.sortDate ? 1 : 2;
+  // Crypto companies come first, led by seven we chose
+  const TOP = ["binance", "bitgo", "bybit", "chainlink", "circle", "coinbase", "eigenlayer"];
+  const CRYPTO = new Set([...TOP, ..."kraken okx upbit fireblocks anchorage safe turnkey metamask ledger trezor phantom trust-wallet ready tether layerzero wormhole infura alchemy quicknode lido succinct risc-zero espresso openzeppelin".split(" ")]);
+  const place = c => { const i = TOP.indexOf(c.id); return i >= 0 ? i : CRYPTO.has(c.id) ? TOP.length : TOP.length + 1; };
+  const byGroup = (a, b) => place(a) - place(b) || group(a) - group(b) || a.name.localeCompare(b.name);
+  const lists = {
+    chains: { rows: [...R.chains].sort(order), checked: R.checked, rules: R.statusRules, order: R.orderRule, dates: "Fully post-quantum, unless marked", green: "live now", red: "later than March 2027, or no date", title: "When does each chain go post-quantum?" },
+    infrastructure: I && { rows: [...I.items].sort(byGroup), checked: I.checked, title: "When does infrastructure go post-quantum?",
+      rules: { live: "customers can use it now", in_progress: "beta, test network or partly live", planned: "announced", research: "being studied", no_public_plan: "none on its site or X" },
+      green: "live", red: "later, or no official date", order: "Crypto companies first, starting with seven I chose. The rest go live first, then dated, then no date." }
+  };
+  for (const [id, list] of Object.entries(lists)) {
+    if (!list) continue;
+    const panel = document.getElementById(id), at = q => panel.querySelector(q);
+    at(".years").replaceWith(years(list.dates));
+    at(".rows").append(...list.rows.map(c => row(c, list.checked)));
+    at(".order").textContent = list.order;
+    at(".rules").append(...Object.entries(list.rules).filter(([k]) => list.rows.some(c => c.status === k))
+      .map(([k, v]) => el("span", "", status(list.rows[0], k), " " + v)),
+      el("span", "", el("span", "key yes", "Green date"), " " + list.green + ", or officially targeted by the end of March 2027"),
+      el("span", "", el("span", "key no", "Red date"), " " + list.red),
+      list.rows.some(c => tone(when(c)) === "unknown") ? el("span", "", el("span", "key", "Grey date"), " not established from the sources I checked") : "");
+  }
+  document.getElementById("count").textContent = R.chains.length + " chains";
+  document.querySelector(".corners .checked").textContent = "Checked " + day(R.checked);
+
+  // Tabs. #infrastructure in the address opens the second one
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  let open;
+  function show(id) {
+    open = id;
+    tabs.forEach(t => {
+      const on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    document.querySelector("footer .checked").textContent = "Checked " + day(lists[id].checked);
+  }
+  function pick(t) {
+    show(t.getAttribute("aria-controls"));
+    history.replaceState(null, "", open === "chains" ? location.pathname + location.search : "#" + open);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      next.focus(); pick(next);
+    });
+  });
+  function fromAddress() {
+    const id = location.hash.slice(1);
+    if (!lists[id]) return;
+    show(id);
+    document.getElementById("list").scrollIntoView();
+  }
+  show("chains");
+  if (I) { document.querySelector(".tabs").hidden = false; fromAddress(); addEventListener("hashchange", fromAddress); }
+
+  // copy.md: the open list as Markdown, with sources
+  const md = () => ["# " + lists[open].title, "",
+    ...lists[open].rows.map(c => `- **${c.name}**: ${c.headline}. ${c.control ? "Date" : "Fully post-quantum"}: ${date(c)}. ${c.control ? "Status" : "User signatures"}: ${label(c, c.status)}. ${c.control ? `Covers: ${sentence(c.protects)}. ` : ""}${c.control ? "Now" : "Latest"}: ${c.now} ${c.next ? `Next: ${c.next}${c.next.endsWith(".") ? "" : "."} ` : ""}${c.missing ? `Full security: ${c.missing} ` : ""}${c.control ? `Who can stop it: ${sentence(c.control)}. ` : ""}${c.links.map(l => l.url).join(" , ")}`), "",
+    ...(open === "infrastructure" ? ["My view: " + document.querySelector(".view p").textContent, ""] : []),
+    document.querySelector("footer .made").textContent, "Checked " + day(lists[open].checked) + "."].join("\n");
+  const copy = document.querySelector(".copy"), word = copy.querySelector("span");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(md()); word.textContent = "copied"; }
+    catch { word.textContent = "copy failed"; }
+    setTimeout(() => { word.textContent = "copy.md"; }, 1600);
+  });
+
+  // Keep the floating button off the list
+  new IntersectionObserver(([e]) => copy.classList.toggle("away", e.isIntersecting), { rootMargin: "0px 0px -60px" })
+    .observe(document.getElementById("list"));
+})();
