@@ -9,7 +9,7 @@ Not fully yet. Starknet is targeted to be fully post-quantum in Q1 2027 (L1 targ
 
 ## What is live now
 
-Starknet's proofs are hash-based. Falcon signatures are live as a demo, and standard accounts still sign with ECDSA.
+Starknet's proofs are hash-based, and hash-based cryptography is quantum safe by default: quantum computers can't break hash functions the way they break elliptic curves. Falcon signatures are live as a demo, and standard accounts still sign with ECDSA.
 
 ## When Starknet is fully post-quantum
 

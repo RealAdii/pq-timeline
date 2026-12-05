@@ -19,7 +19,7 @@ window.READINESS = {
       "fullDate": "2027-03-31",
       "fullPrecision": "quarter",
       "fullLabel": "Q1 2027 (L1 target)",
-      "now": "Starknet's proofs are hash-based. Falcon signatures are live as a demo, and standard accounts still sign with ECDSA.",
+      "now": "Starknet's proofs are hash-based, and hash-based cryptography is quantum safe by default: quantum computers can't break hash functions the way they break elliptic curves. Falcon signatures are live as a demo, and standard accounts still sign with ECDSA.",
       "missing": "Q1 2027, when the new hash-based L1 is targeted.",
       "links": [
         {
