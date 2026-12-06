@@ -322,7 +322,7 @@ def head(title, desc, path, ld, og, extra="", canonical=True):
 <meta name="theme-color" content="#ffffff">
 {f'<link rel="canonical" href="{u}">' + chr(10) + f'<meta property="og:url" content="{u}">' if canonical else ""}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Post-Quantum Readiness Tracker">
+<meta property="og:site_name" content="postAIstatus.com">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{img}">
@@ -364,7 +364,7 @@ def foot(note, updated):
 """
 
 
-WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Post-quantum readiness tracker",
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "postAIstatus.com", "alternateName": "Post-quantum readiness tracker",
            "publisher": {"@id": SITE + "/#adithya"}, "author": {"@id": SITE + "/#adithya"}, "sameAs": [REPO]}
 
 
@@ -468,6 +468,9 @@ def build(snapshot, R, I, built=None, changes=()):
     noplan = sorted([c for c in items if c["status"] == "no_public_plan"], key=by_name)
     members = {k: sorted([c for c in items if k in c["category"]], key=co_order) for k in HUBS}
     cat_names = lambda c: ", ".join(CATS[k][0] for k in c["category"])
+    edited = {}   # row name: the latest day the git history shows it changed
+    for ch in changes:
+        for n in ch["rows"]: edited[n] = max(edited.get(n, ""), ch["date"])
 
     def add(path, html, modified, og_spec, md=None):
         out[(path + "/" if path else "") + "index.html"] = html
@@ -493,7 +496,7 @@ def build(snapshot, R, I, built=None, changes=()):
     add("infrastructure", head(title, desc, "infrastructure", graph("infrastructure", title, desc, ic, crumbs, og=HOME_OG[0], extra=[
             item_list("Infrastructure companies with their own page", [(c["name"], url("companies/" + c["id"])) for c in paged])]), HOME_OG[0])
         + crumbs_html(crumbs) + f"""    <section class="hero">
-      <h1>When does infrastructure go post-quantum?</h1>
+      <h1>When does infrastructure go post-AI/post-quantum?</h1>
       <p>{len(items)} exchanges, custodians, wallets, banks and tech companies: what each has live against quantum attacks, and the date it has set for the rest. {len(live)} have post-quantum protection live for customers now.</p>
       <p class="by">A personal project by <a href="https://x.com/adiihq">Adithya</a>. By type: <a href="{href(HUBS['exchange']['path'])}">exchanges</a>, <a href="{href(HUBS['custodian']['path'])}">custodians</a>, <a href="{href(HUBS['wallet']['path'])}">wallets</a> and <a href="{href(NOPLAN)}">companies with no public plan</a>. For blockchains, see <a href="/">the chain tracker</a> or the <a href="{href('faq')}">FAQ</a>.</p>
     </section>
@@ -543,7 +546,8 @@ def build(snapshot, R, I, built=None, changes=()):
         ms = f' An earlier step: {e(c["milestone"]["label"])}, by {e(long_day(c["milestone"]["date"]))}.' if c.get("milestone") else ""
         md_link = f'<link rel="alternate" type="text/markdown" href="/{p}.md" title="Markdown version for agents">\n'
         ogf = og_file("chains", c["id"])
-        ld = graph(p, title, desc, rc, crumbs, og=ogf, extra=[entity(c, url(p) + "#chain", False)])
+        mod = max(rc, edited.get(c["name"], rc))   # the row's own last edit, if later than the check
+        ld = graph(p, title, desc, mod, crumbs, og=ogf, extra=[entity(c, url(p) + "#chain", False)])
         ld["@graph"][2]["about"] = {"@id": url(p) + "#chain"}
         pairs = [(a, b) for a, b in PAIRS if c["id"] in (a, b)]
         rel = [x for x in sorted(items, key=co_order) if any(mentions(x[k], c["name"]) for k in ("headline", "now", "next"))]
@@ -567,7 +571,7 @@ def build(snapshot, R, I, built=None, changes=()):
     + block("Compared with other chains", f"<p>{cmp}</p>") \
     + block("What the status means", status_html(c, R)) \
     + (block(f"Companies whose rows mention {e(c['name'])}", rel_html) if rel_html else "") \
-    + nav("More chains", more) + foot(note, rc)
+    + nav("More chains", more) + foot(note, mod)
         md = "\n".join([
             f"# {q}", "", answer(c), "",
             f"- Status: {LABEL[c['status']]} ({R['statusRules'].get(c['status'], '')})",
@@ -577,8 +581,8 @@ def build(snapshot, R, I, built=None, changes=()):
             f"- Checked: {rc}", "", "## What is live now", "", c["now"], "",
             f"## When {c['name']} is fully post-quantum", "", c["missing"], "", "## Sources", "",
             *md_links(c), "",
-            f"Last updated: {rc}", f"Page: {url(p)}", f"From the post-quantum readiness tracker at {SITE}/, a personal project by Adithya (https://x.com/adiihq).", ""])
-        add(p, html, rc, (ogf, {"title": q, "text": answer(c), "logos": [f"/assets/logos/{c['id']}.png"], "status": LABEL[c["status"]]}), md)
+            f"Last updated: {mod}", f"Page: {url(p)}", f"From the post-quantum readiness tracker at {SITE}/, a personal project by Adithya (https://x.com/adiihq).", ""])
+        add(p, html, mod, (ogf, {"title": q, "text": answer(c), "logos": [f"/assets/logos/{c['id']}.png"], "status": LABEL[c["status"]]}), md)
 
     # /companies/{id}/
     for c in paged:
@@ -598,7 +602,8 @@ def build(snapshot, R, I, built=None, changes=()):
         rel += [(f"All {len(noplan)} companies with no public plan", href(NOPLAN)), (f"All {len(items)} infrastructure companies on one timeline", href("infrastructure")),
                 (f"All {len(chains)} blockchains on one timeline", "/"), ("Post-quantum crypto FAQ", href("faq"))]
         ogf = og_file("companies", c["id"])
-        ld = graph(p, title, desc, ic, crumbs, og=ogf, extra=[entity(c, url(p) + "#company", True)])
+        mod = max(ic, edited.get(c["name"], ic))
+        ld = graph(p, title, desc, mod, crumbs, og=ogf, extra=[entity(c, url(p) + "#company", True)])
         named = [x for x in chains if any(mentions(c[k], x["name"]) for k in ("headline", "now", "next"))]
         ld["@graph"][2]["about"] = {"@id": url(p) + "#company"}
         md_link = f'<link rel="alternate" type="text/markdown" href="/{p}.md" title="Markdown version for agents">\n'
@@ -615,11 +620,11 @@ def build(snapshot, R, I, built=None, changes=()):
     + block("Sources" if len(c["links"]) > 1 else "Source", links_html(c)) \
     + (block("Compared with others", "".join(f"<p>{x}</p>" for x in peers)) if peers else "") \
     + (block("Chains this row mentions", "<p>" + ", ".join(f"{chain_link(x)} ({e(LABEL[x['status']])}, fully post-quantum: {e(x['fullLabel'])})" for x in named) + ".</p>") if named else "") \
-    + nav("More", rel) + foot(note, ic)
+    + nav("More", rel) + foot(note, mod)
         md = md_doc(q, co_answer(c), [f"Status: {co_label(c)} ({CO_RULES[c['status']]})", f"Date: {co_date(c)}", f"Covers: {covers(c)}",
                                       f"Who can stop it: {sentence(c['control'])}", f"Type: {cat_names(c)}", f"In short: {c['headline']}", f"Checked: {ic}"],
-                    [("What is live now", c["now"]), ("What is next", c["next"]), ("Sources", md_links(c))], p, ic)
-        add(p, html, ic, (ogf, {"title": q, "text": co_answer(c), "logos": [f"/assets/logos/{c['id']}.png"], "status": co_label(c)}), md)
+                    [("What is live now", c["now"]), ("What is next", c["next"]), ("Sources", md_links(c))], p, mod)
+        add(p, html, mod, (ogf, {"title": q, "text": co_answer(c), "logos": [f"/assets/logos/{c['id']}.png"], "status": co_label(c)}), md)
 
     # /companies/no-public-plan/
     p = NOPLAN
@@ -774,6 +779,26 @@ def build(snapshot, R, I, built=None, changes=()):
          f"{e(answer(btc))} {e(btc['now'])} The next step in the data: {e(btc['headline'])}. More on the {chain_link(btc)} page, and in <a href=\"{href('compare/bitcoin-vs-ethereum')}\">Bitcoin vs Ethereum</a>."))
     if eth: qa.append(("Is Ethereum quantum safe?",
          f"{e(answer(eth))} {e(eth['missing'])}" + (f" An earlier step: {e(eth['milestone']['label'])}, by {e(long_day(eth['milestone']['date']))}." if eth.get("milestone") else "") + f" More on the {chain_link(eth)} page."))
+    sol = byc.get("solana")
+    byi = {c["id"]: c for c in items}
+    hw = [byi[k] for k in ("ledger", "trezor") if k in byi]
+    cb = byi.get("coinbase")
+    # questions in the words people use, not the category's (from the openaeo method); answers only from the data
+    qa.insert(0, ("Is my crypto safe from quantum computers?",
+         f"It depends on the chain it is on. "
+         + (f"{len(full)} of the {len(chains)} chains tracked are fully post-quantum. " if full else f"None of the {len(chains)} chains tracked is fully post-quantum yet. ")
+         + (f"On {' and '.join(chain_link(c) for c in live_sign)}, users can already sign with post-quantum signatures. " if live_sign else "")
+         + f"{len(dated)} chains have a date for being fully post-quantum and {len(undated)} have none. Each chain's page says what is live and what is next."))
+    if sol: qa.append(("Is Solana quantum resistant?",
+         f"{e(answer(sol))} {e(sol['now'])} More on the {chain_link(sol)} page."))
+    qa.append(("How can I check whether a blockchain is ready for quantum computers?",
+         f"Look it up here: each of the {len(chains)} chains has a page with its status, its date for being fully post-quantum and links to its sources. "
+         + ", ".join(chain_link(c) for c in chains) + "."))
+    if hw: qa.append(("Are hardware wallets like Ledger and Trezor quantum safe?",
+         " ".join(f"{co_link(c)}: {e(c['headline'])}{'' if c['headline'].endswith('.') else '.'}" for c in hw)
+         + f" See <a href=\"{href(HUBS['wallet']['path'])}\">all {len(members['wallet'])} wallets</a>."))
+    if cb: qa.append(("Is Coinbase preparing for quantum computers?",
+         f"{co_link(cb)}: {e(cb['headline'])}{'' if cb['headline'].endswith('.') else '.'} {e(cb['now'])}"))
     qa += [
         ("Which crypto exchanges are post-quantum ready?",
          " ".join(f"{co_link(c)}: {e(c['headline'])}{'' if c['headline'].endswith('.') else '.'}" for c in ex)

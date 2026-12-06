@@ -20,6 +20,6 @@ By Q1/Q2 2027.
 - [Zcash on X](https://x.com/Zcash/status/2128435273877049768)
 - [Zakura on X](https://x.com/ZakuraZcash/status/2128393029845450819)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 Page: https://postaistatus.com/chains/zcash/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

@@ -1,4 +1,4 @@
-# Post-quantum readiness tracker
+# postAIstatus.com: post-quantum readiness tracker
 
 > When 18 blockchains and 53 infrastructure companies go post-quantum: what is live, the official target dates, and sources. Checked 2026-12-04. A personal project by Adithya (https://x.com/adiihq).
 

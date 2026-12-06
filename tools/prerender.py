@@ -77,7 +77,7 @@ page = page.replace("</head>", '<script type="application/ld+json">' + json.dump
 page = re.sub(r"\s*</body>\s*</html>\s*$", "\n</body></html>\n", page)   # the browser adds a newline each run
 open("index.html", "w").write(page)
 
-intro = f"""# Post-quantum readiness tracker
+intro = f"""# postAIstatus.com: post-quantum readiness tracker
 
 When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live, the official target dates, and a source for every row.
 
@@ -93,7 +93,7 @@ When each blockchain and each piece of crypto infrastructure goes post-quantum: 
 full = intro + "\n" + v["chains"].replace("# ", "## ", 1) + "\n\n" + v["infra"].replace("# ", "## ", 1) + "\n"
 open("index.md", "w").write(full)
 open("llms-full.txt", "w").write(full)
-llms = (f"""# Post-quantum readiness tracker
+llms = (f"""# postAIstatus.com: post-quantum readiness tracker
 
 > When {len(R['chains'])} blockchains and {len(I['items'])} infrastructure companies go post-quantum: what is live, the official target dates, and sources. Checked {checked}. A personal project by Adithya (https://x.com/adiihq).
 

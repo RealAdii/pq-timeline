@@ -1,4 +1,4 @@
-# Post-quantum readiness tracker
+# postAIstatus.com: post-quantum readiness tracker
 
 When each blockchain and each piece of crypto infrastructure goes post-quantum: what is live, the official target dates, and a source for every row.
 
@@ -43,7 +43,7 @@ When each blockchain and each piece of crypto infrastructure goes post-quantum: 
 Hi, I'm Adithya. This is a personal project. Josh Stark posted about wanting a quantum-readiness tracker, and binji replied that it should cover infrastructure too. I just wanted to bring it to life. Some of the information could be wrong. If you spot a mistake, please DM me and I'll fix it.
 Checked 4 Dec 2026.
 
-## When does infrastructure go post-quantum?
+## When does infrastructure go post-AI/post-quantum?
 
 - **Binance**: Speeding up its post-quantum roadmap. Date: No date. Status: Planned. Covers: Not stated. Now: Binance says it is reviewing its cryptography and speeding up its roadmap; nothing is available to customers yet. Next: No date given. Who can stop it: One company. https://www.binance.com/en/blog/security/481198116691472177 , https://x.com/binance/status/2128504202355761224
 - **BitGo**: PQ signing in testing. Date: No date. Status: In progress. Covers: Not stated. Now: Clients can check how exposed their Bitcoin is; post-quantum signing is still being tested. Next: No date given. Who can stop it: One company. https://www.bitgo.com/resources/blog/bitgo-adds-new-quantum-risk-management-capabilities-for-bitcoin-wallets/ , https://www.bitgo.com/resources/blog/can-quantum-computers-break-bitcoin/

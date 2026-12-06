@@ -22,6 +22,6 @@ Q1 2027, when the new hash-based L1 is targeted.
 - [Is Starknet post-quantum secure?](https://starkware.co/blog/is-starknet-post-quantum-secure/)
 - [Independent Falcon demo (s2morrow)](https://www.s2morrow.xyz/)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 Page: https://postaistatus.com/chains/starknet/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).
