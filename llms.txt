@@ -1,6 +1,6 @@
 # postAIstatus.com: post-quantum readiness tracker
 
-> When 18 blockchains and 53 infrastructure companies go post-quantum: what is live, the official target dates, and sources. Checked 2026-12-04. A personal project by Adithya (https://x.com/adiihq).
+> When 19 blockchains and 53 infrastructure companies go post-quantum: what is live, the official target dates, and sources. Checked 2026-12-04. A personal project by Adithya (https://x.com/adiihq).
 
 Every row has a status, a date and at least one source link. Dates are the ones each project or company has published; no date means none was found.
 
@@ -10,16 +10,16 @@ Every row has a status, a date and at least one source link. Dates are the ones 
 - [Full text for LLMs](https://postaistatus.com/llms-full.txt): same as index.md
 
 ## Pages
-- [Chains, all on one timeline](https://postaistatus.com/): Starknet, Ethereum, Bitcoin, Zcash, Solana, NEAR, Tempo, Stacks, XRP Ledger, Zama, Avalanche, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon, Sui
+- [Chains, all on one timeline](https://postaistatus.com/): Starknet, Ethereum, Bitcoin, Zcash, Solana, Miden, NEAR, Tempo, Stacks, XRP Ledger, Zama, Avalanche, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon, Sui
 - [Infrastructure](https://postaistatus.com/infrastructure/): Binance, BitGo, Bybit, Chainlink, Circle, Coinbase, EigenLayer, Trezor, Espresso, Ledger, Alchemy, Anchorage Digital, Fireblocks, Infura, Kraken, LayerZero, Lido, MetaMask, OKX, OpenZeppelin, Phantom, QuickNode, Ready, RISC Zero, Safe, Succinct, Tether, Trust Wallet, Turnkey, Upbit, Wormhole, 1Password, Akamai, Apple, AWS, Cloudflare, Fastly, Google Chrome and Android, Google Cloud, Microsoft Azure, Mozilla Firefox, OpenSSH, Signal, Thales, DigiCert, Let's Encrypt, Stripe, Mastercard, Okta, Swift, Visa, WhatsApp, Yubico
 - [FAQ](https://postaistatus.com/faq/): short answers generated from the data
 - [Comparisons](https://postaistatus.com/compare/): Bitcoin, Ethereum and Solana, two at a time
 
 ## Key facts
-- 2 of the 18 chains tracked have post-quantum signing live for users on mainnet: Bittensor and NEAR.
-- None of the 18 chains tracked is fully post-quantum yet.
-- 9 chains have a published date for being fully post-quantum, in date order: Starknet, Tempo, Zcash, NEAR, Solana, Stacks, XRP Ledger, Ethereum and Zama.
-- The first expected to be fully post-quantum are Starknet (Q1 2027, L1 target) and Tempo (Q1 2027).
+- 2 of the 19 chains tracked have post-quantum signing live for users on mainnet: Bittensor and NEAR.
+- None of the 19 chains tracked is fully post-quantum yet.
+- 10 chains have a published date for being fully post-quantum, in date order: Miden, Starknet, Tempo, Zcash, NEAR, Solana, Stacks, XRP Ledger, Ethereum and Zama.
+- The first expected to be fully post-quantum are Miden (Q1 2027*), Starknet (Q1 2027, L1 target) and Tempo (Q1 2027).
 - 9 chains have no published date for being fully post-quantum: Avalanche, Bitcoin, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon and Sui.
 - 14 of the 53 infrastructure companies tracked have post-quantum cryptography live for customers, and 10 have no public plan.
 - None of the 6 crypto exchanges tracked has post-quantum cryptography live for customers.
@@ -49,6 +49,7 @@ Every row has a status, a date and at least one source link. Dates are the ones 
 - [Is Bitcoin quantum safe?](https://postaistatus.com/chains/bitcoin/) ([Markdown](https://postaistatus.com/chains/bitcoin.md))
 - [Is Zcash quantum safe?](https://postaistatus.com/chains/zcash/) ([Markdown](https://postaistatus.com/chains/zcash.md))
 - [Is Solana quantum safe?](https://postaistatus.com/chains/solana/) ([Markdown](https://postaistatus.com/chains/solana.md))
+- [Is Miden quantum safe?](https://postaistatus.com/chains/miden/) ([Markdown](https://postaistatus.com/chains/miden.md))
 - [Is NEAR quantum safe?](https://postaistatus.com/chains/near/) ([Markdown](https://postaistatus.com/chains/near.md))
 - [Is Tempo quantum safe?](https://postaistatus.com/chains/tempo/) ([Markdown](https://postaistatus.com/chains/tempo.md))
 - [Is Stacks quantum safe?](https://postaistatus.com/chains/stacks/) ([Markdown](https://postaistatus.com/chains/stacks.md))

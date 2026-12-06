@@ -106,8 +106,8 @@
       el("div", "", el("h3", "mono sub", c.links.length > 1 ? "Sources" : "Source"), links, page(c)));
   }
 
-  // The first six are in an order we chose. The rest follow by full date. R.orderRule says so on the page.
-  const FIRST = ["starknet", "ethereum", "bitcoin", "zcash", "solana", "near"];
+  // The first seven are in an order we chose. The rest follow by full date. R.orderRule says so on the page.
+  const FIRST = ["starknet", "ethereum", "bitcoin", "zcash", "solana", "miden", "near"];
   const rank = c => { const i = FIRST.indexOf(c.id); return i < 0 ? FIRST.length : i; };
   const KIND = { live: 0, target: 1, none: 2 };
   const order = (a, b) => rank(a) - rank(b) || KIND[a.fullKind] - KIND[b.fullKind]

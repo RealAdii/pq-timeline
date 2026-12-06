@@ -10,10 +10,10 @@ When each blockchain and each piece of crypto infrastructure goes post-quantum: 
 
 ## Key facts
 
-- 2 of the 18 chains tracked have post-quantum signing live for users on mainnet: Bittensor and NEAR.
-- None of the 18 chains tracked is fully post-quantum yet.
-- 9 chains have a published date for being fully post-quantum, in date order: Starknet, Tempo, Zcash, NEAR, Solana, Stacks, XRP Ledger, Ethereum and Zama.
-- The first expected to be fully post-quantum are Starknet (Q1 2027, L1 target) and Tempo (Q1 2027).
+- 2 of the 19 chains tracked have post-quantum signing live for users on mainnet: Bittensor and NEAR.
+- None of the 19 chains tracked is fully post-quantum yet.
+- 10 chains have a published date for being fully post-quantum, in date order: Miden, Starknet, Tempo, Zcash, NEAR, Solana, Stacks, XRP Ledger, Ethereum and Zama.
+- The first expected to be fully post-quantum are Miden (Q1 2027*), Starknet (Q1 2027, L1 target) and Tempo (Q1 2027).
 - 9 chains have no published date for being fully post-quantum: Avalanche, Bitcoin, Bittensor, BNB Chain, Cardano, Celestia, Hyperliquid, Polygon and Sui.
 - 14 of the 53 infrastructure companies tracked have post-quantum cryptography live for customers, and 10 have no public plan.
 - None of the 6 crypto exchanges tracked has post-quantum cryptography live for customers.
@@ -26,6 +26,7 @@ When each blockchain and each piece of crypto infrastructure goes post-quantum: 
 - **Bitcoin**: Draft proposals by end of January 2027. Fully post-quantum: No date. User signatures: Planned. Latest: Nine developers made post-quantum signatures their top priority. Full security: No date. https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166
 - **Zcash**: Zakura: Bonsai signatures within weeks. Fully post-quantum: By Q1/Q2 2027. User signatures: Planned. Latest: Zakura plans Bonsai signatures for the transparent pool, targeted for December 2026. Full security: By Q1/Q2 2027. https://x.com/Zcash/status/2128435273877049768 , https://x.com/ZakuraZcash/status/2128393029845450819
 - **Solana**: PQ asset security by 31 March 2027. Fully post-quantum: End of 2027. User signatures: Planned. Latest: Post-quantum asset security on mainnet by 31 March 2027. Full security: End of 2027, when consensus follows. https://solana.com/news/solana-is-going-post-quantum
+- **Miden**: Essentially post-quantum already, with an asterisk. Fully post-quantum: Q1 2027*. User signatures: In progress. Latest: Miden is essentially already post-quantum, but its interop layer depends on other chains' post-quantum capacity. Full security: Q1 2027, with an asterisk: the interop layer depends on other chains being post-quantum. https://x.com/zkGaylord
 - **NEAR**: Already supports PQ signing. Fully post-quantum: End of 2027. User signatures: Signing live. Latest: Post-quantum signing is already supported. Full security: End of 2027. https://www.near.org/blog/near-quantum-safe-roadmap , https://x.com/NEARProtocol/status/2128513023568441829
 - **Tempo**: Post-quantum secure in Q1 2027. Fully post-quantum: Q1 2027. User signatures: Planned. Latest: Tempo targets post-quantum security in Q1 2027. Full security: Q1 2027. https://tempo.com/blog/tempo-is-going-post-quantum/ , https://x.com/tempo/status/2128644104443789496
 - **Stacks**: Next major upgrades in April 2027. Fully post-quantum: H2 2027. User signatures: Planned. Latest: The next major upgrades are targeted for April 2027. Full security: Second half of 2027. https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027 , https://x.com/Stacks/status/2128647489397920221

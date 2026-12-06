@@ -7,7 +7,7 @@ window.READINESS = {
     "research": "undecided",
     "not_established": "unconfirmed"
   },
-  "orderRule": "The first six are in an order I chose. The rest follow by the date shown: live first, then targets, then the rest.",
+  "orderRule": "The first seven are in an order I chose. The rest follow by the date shown: live first, then targets, then the rest.",
   "chains": [
     {
       "id": "starknet",
@@ -65,6 +65,25 @@ window.READINESS = {
         {
           "title": "Zakura on X",
           "url": "https://x.com/ZakuraZcash/status/2128393029845450819"
+        }
+      ]
+    },
+    {
+      "id": "miden",
+      "name": "Miden",
+      "ticker": "",
+      "status": "in_progress",
+      "headline": "Essentially post-quantum already, with an asterisk",
+      "fullKind": "target",
+      "fullDate": "2027-03-31",
+      "fullPrecision": "quarter",
+      "fullLabel": "Q1 2027*",
+      "now": "Miden is essentially already post-quantum, but its interop layer depends on other chains' post-quantum capacity.",
+      "missing": "Q1 2027, with an asterisk: the interop layer depends on other chains being post-quantum.",
+      "links": [
+        {
+          "title": "Miden on X: 2027 Q1, with an asterisk",
+          "url": "https://x.com/zkGaylord"
         }
       ]
     },

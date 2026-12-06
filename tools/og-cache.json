@@ -7,6 +7,7 @@
 "assets/og/chains/celestia.png": "f24eb2cb2e2df617",
 "assets/og/chains/ethereum.png": "2c2c1efa5238df5d",
 "assets/og/chains/hyperliquid.png": "162e7296d8f9c89d",
+"assets/og/chains/miden.png": "d5b2b21f037fe668",
 "assets/og/chains/near.png": "c73b621ae7cbb1b9",
 "assets/og/chains/polygon.png": "b61deb9162ef52d4",
 "assets/og/chains/solana.png": "ee2aed6a4e74041c",
@@ -67,5 +68,5 @@
 "assets/og/compare/bitcoin-vs-ethereum.png": "07599a945af79466",
 "assets/og/compare/bitcoin-vs-solana.png": "1f3f2f98e45c9c7c",
 "assets/og/compare/ethereum-vs-solana.png": "32b94ee560737b66",
-"assets/og/home.png": "117e5e0896b68f79"
+"assets/og/home.png": "ca425d9295d170ff"
 }
