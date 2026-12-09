@@ -176,3 +176,14 @@ footer.notes{padding:20px 0 80px}
 .block>p+p{margin-top:10px}
 .changes{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:15px}
 .changes time{font-weight:500}
+.agility{margin-top:40px}
+.agility>p{margin-top:8px;font-size:14px;color:var(--sub)}
+.agwrap{margin-top:14px;overflow-x:auto;border:1px solid var(--line)}
+.agility table{width:100%;border-collapse:collapse;font-size:13.5px}
+.agility th,.agility td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.agility thead th{font:500 11px/1.3 var(--mono);color:var(--sub);white-space:normal;vertical-align:bottom}
+.agility th[scope=row],.agility thead th:first-child{text-align:left;font-weight:500}
+.agility tbody tr:last-child>*{border-bottom:0}
+.ag.y{color:var(--yes)} .ag.n{color:var(--no)} .ag.q{color:var(--sub)}
+.agility .score{font-family:var(--mono);color:var(--sub)} .agility .score b{color:var(--ink)}
+.agility .agkey{font-size:12.5px}
