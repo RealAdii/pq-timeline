@@ -20,6 +20,6 @@ No mainnet date.
 - [BNB Chain post-quantum roadmap](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
 - [BEP-736 draft precompiles](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-09
 Page: https://postaistatus.com/chains/bnb/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

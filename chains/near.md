@@ -20,6 +20,6 @@ End of 2027.
 - [NEAR quantum-safe roadmap](https://www.near.org/blog/near-quantum-safe-roadmap)
 - [NEAR on X](https://x.com/NEARProtocol/status/2128513023568441829)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-09
 Page: https://postaistatus.com/chains/near/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

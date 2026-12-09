@@ -19,6 +19,6 @@ Q1 2027, with an asterisk: the interop layer depends on other chains being post-
 
 - [Miden on X: 2027 Q1, with an asterisk](https://x.com/zkGaylord)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-09
 Page: https://postaistatus.com/chains/miden/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

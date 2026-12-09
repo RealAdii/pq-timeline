@@ -20,6 +20,6 @@ Validator signatures have no plan.
 - [Making Sui Quantum Ready](https://www.sui.io/blog/making-sui-quantum-ready)
 - [Sui on X](https://x.com/SuiNetwork/status/2128493434516210163)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-09
 Page: https://postaistatus.com/chains/sui/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).

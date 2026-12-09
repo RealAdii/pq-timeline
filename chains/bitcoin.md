@@ -19,6 +19,6 @@ No date.
 
 - [Nine developers' joint statement](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-09
 Page: https://postaistatus.com/chains/bitcoin/
 From the post-quantum readiness tracker at https://postaistatus.com/, a personal project by Adithya (https://x.com/adiihq).
