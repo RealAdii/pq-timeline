@@ -11,6 +11,7 @@ window.READINESS = {
   "chains": [
     {
       "id": "starknet",
+      "assets": {"kind": "none", "label": "Falcon accounts: demo", "text": "Falcon signatures are live as a demo; standard accounts still sign with ECDSA."},
       "name": "Starknet",
       "ticker": "STRK",
       "status": "in_progress",
@@ -47,6 +48,7 @@ window.READINESS = {
     },
     {
       "id": "zcash",
+      "assets": {"kind": "target", "date": "2026-12-31", "precision": "month", "label": "December 2026", "text": "Zakura plans Bonsai signatures for the transparent pool, targeted for December 2026."},
       "name": "Zcash",
       "ticker": "ZEC",
       "status": "planned",
@@ -70,6 +72,7 @@ window.READINESS = {
     },
     {
       "id": "miden",
+      "assets": {"kind": "live", "label": "Essentially now*", "text": "Miden is essentially already post-quantum; its interop layer depends on other chains."},
       "name": "Miden",
       "ticker": "",
       "status": "in_progress",
@@ -89,6 +92,7 @@ window.READINESS = {
     },
     {
       "id": "near",
+      "assets": {"kind": "live", "label": "Signing live", "text": "Post-quantum signing is already supported."},
       "name": "NEAR",
       "ticker": "NEAR",
       "status": "live",
@@ -112,6 +116,7 @@ window.READINESS = {
     },
     {
       "id": "solana",
+      "assets": {"kind": "target", "date": "2027-03-31", "precision": "month", "label": "By 31 March 2027", "text": "Post-quantum asset security on mainnet by 31 March 2027, before consensus follows."},
       "name": "Solana",
       "ticker": "SOL",
       "status": "planned",
@@ -131,6 +136,7 @@ window.READINESS = {
     },
     {
       "id": "ethereum",
+      "assets": {"kind": "none", "label": "Smart wallets can move first", "text": "Smart contract wallets can migrate to post-quantum signatures earlier than, and independently of, the protocol."},
       "name": "Ethereum",
       "ticker": "ETH",
       "status": "planned",
@@ -155,6 +161,7 @@ window.READINESS = {
     },
     {
       "id": "bitcoin",
+      "assets": {"kind": "none", "label": "Via PQSB, once audited", "text": "If PQSB or a variant of it is audited and found secure, most BTC could move to quantum-safe scripts without the chain upgrading."},
       "name": "Bitcoin",
       "ticker": "BTC",
       "status": "planned",
@@ -174,6 +181,7 @@ window.READINESS = {
     },
     {
       "id": "bnb",
+      "assets": {"kind": "none", "label": "Smart wallets can move first", "text": "An EVM chain: smart contract wallets can migrate earlier than the protocol."},
       "name": "BNB Chain",
       "ticker": "BNB",
       "status": "planned",
@@ -243,6 +251,7 @@ window.READINESS = {
     },
     {
       "id": "avalanche",
+      "assets": {"kind": "none", "label": "Smart wallets can move first", "text": "The C-Chain runs the EVM: smart contract wallets can migrate earlier than the protocol."},
       "name": "Avalanche",
       "ticker": "AVAX",
       "status": "planned",
@@ -266,6 +275,7 @@ window.READINESS = {
     },
     {
       "id": "sui",
+      "assets": {"kind": "target", "date": "2027-03-31", "precision": "quarter", "label": "Q1 2027", "text": "ML-DSA signing for accounts in Q1 2027, with key rotation that keeps the address."},
       "name": "Sui",
       "ticker": "SUI",
       "status": "planned",
@@ -308,6 +318,7 @@ window.READINESS = {
     },
     {
       "id": "polygon",
+      "assets": {"kind": "none", "label": "Devnet; smart wallets first", "text": "Post-quantum signatures are on devnet, and as an EVM chain its smart contract wallets can migrate earlier than the protocol."},
       "name": "Polygon",
       "ticker": "POL",
       "status": "in_progress",
@@ -354,6 +365,7 @@ window.READINESS = {
     },
     {
       "id": "stacks",
+      "assets": {"kind": "target", "date": "2027-04-30", "precision": "month", "label": "April 2027", "text": "Protected block production and assets are targeted for April 2027."},
       "name": "Stacks",
       "ticker": "STX",
       "status": "planned",
@@ -400,6 +412,7 @@ window.READINESS = {
     },
     {
       "id": "bittensor",
+      "assets": {"kind": "live", "label": "Accounts live", "text": "Quantum-resistant accounts are live."},
       "name": "Bittensor",
       "ticker": "TAO",
       "status": "live",

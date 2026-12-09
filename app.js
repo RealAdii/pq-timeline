@@ -36,14 +36,14 @@
   }
 
   // The end date is the last day of the period the source names, so the bar runs back from it.
-  function track(c, checked) {
-    const w = when(c), t = el("div", "track " + tone(w));
+  function track(c, checked, w = when(c), text = date(c), extra = "") {
+    const t = el("div", "track " + tone(w) + extra);
     YEARS.forEach(y => { const g = el("i"); g.style.left = pct(Date.UTC(y, 0, 1)) + "%"; t.append(g); });
     const now = pct(ms(checked)), today = el("i", "now");
     today.style.left = now + "%";
     t.append(today);
 
-    const label = el("span", "", date(c)), mark = el("b");
+    const label = el("span", "", text), mark = el("b");
     if (w.kind === "none") { label.className = "none"; label.style.left = `calc(${now}% + 8px)`; t.append(label); return t; }
 
     let from, to;
@@ -71,7 +71,7 @@
     }
     else label.style.left = `calc(${to}% + 10px)`;
     t.append(mark, label);
-    if (c.milestone) {   // an earlier step before the full date, e.g. Ethereum's end of 2027 upgrade
+    if (c.milestone && !extra) {   // an earlier step before the full date, e.g. Ethereum's end of 2027 upgrade
       const x = pct(ms(c.milestone.date) + 864e5), m = el("b", "dot"), l = el("span", "ms", c.milestone.label);
       m.style.left = x + "%";
       l.style.right = `calc(${100 - x}% + 8px)`; l.style.textAlign = "right";
@@ -80,6 +80,15 @@
     }
     return t;
   }
+
+  // Assets can move before the protocol does (smart contract wallets on EVM chains, PQSB on Bitcoin once audited),
+  // so each chain gets a second, thinner lane for its assets under the protocol lane
+  function assetTrack(c, checked) {
+    const a = c.assets || { kind: "none", label: "No separate date" };
+    const w = { kind: a.kind, end: a.date, precision: a.precision, label: a.label };
+    return track(c, checked, w, a.label, " asset");
+  }
+  const lanes = (c, checked) => el("div", "lanes", track(c, checked), assetTrack(c, checked));
 
   const sentence = t => t[0] + t.slice(1).toLowerCase();   // ONE COMPANY becomes One company
 
@@ -101,7 +110,8 @@
     return el("div", "detail" + (c.control ? " four" : ""),
       el("div", "", el("h3", "mono sub", c.control ? "Now" : "Latest"), el("p", "", c.now)),
       c.next ? el("div", "", el("h3", "mono sub", "Next"), el("p", "", c.next)) : null,
-      c.missing ? el("div", "", el("h3", "mono sub", "Fully post-quantum"), el("p", "", c.missing)) : null,
+      c.missing ? el("div", "", el("h3", "mono sub", "Protocol"), el("p", "", c.missing)) : null,
+      c.assets ? el("div", "", el("h3", "mono sub", "Assets"), el("p", "", c.assets.text)) : null,
       c.control ? el("div", "", el("h3", "mono sub", "Who can stop it"), el("p", "", sentence(c.control))) : null,
       el("div", "", el("h3", "mono sub", c.links.length > 1 ? "Sources" : "Source"), links, page(c)));
   }
@@ -130,7 +140,7 @@
   function row(c, checked) {
     const sum = el("summary", "row-grid",
       el("div", "who", logo(c), el("div", "", el("div", "name", el("span", "", c.name), el("span", "meta", tag(c))), line(c))),
-      track(c, checked), status(c));
+      c.control ? track(c, checked) : lanes(c, checked), status(c));
     const d = el("details", "chain", sum, detail(c));
     d.id = (c.control ? "infra-" : "") + c.id;
     return d;
@@ -144,7 +154,7 @@
   const place = c => { const i = TOP.indexOf(c.id); return i >= 0 ? i : CRYPTO.has(c.id) ? TOP.length : TOP.length + 1; };
   const byGroup = (a, b) => place(a) - place(b) || group(a) - group(b) || a.name.localeCompare(b.name);
   const lists = {
-    chains: { rows: [...R.chains].sort(order), checked: R.checked, rules: R.statusRules, order: R.orderRule, dates: "Fully post-quantum, unless marked", green: "live now", red: "later than March 2027, or no date", title: "When does each chain go post-AI/post-quantum?" },
+    chains: { rows: [...R.chains].sort(order), checked: R.checked, rules: R.statusRules, order: R.orderRule, dates: "Protocol, and below it assets", green: "live now", red: "later than March 2027, or no date", title: "When does each chain go post-AI/post-quantum?" },
     infrastructure: I && { rows: [...I.items].sort(byGroup), checked: I.checked, title: "When does infrastructure go post-AI/post-quantum?",
       rules: { live: "customers can use it now", in_progress: "beta, test network or partly live", planned: "announced", research: "being studied", no_public_plan: "none on its site or X" },
       green: "live", red: "later, or no official date", order: "Crypto companies first, starting with seven I chose. The rest go live first, then dated, then no date." }
@@ -230,7 +240,7 @@
 
   // copy.md: the open list as Markdown, with sources
   const md = (id = open) => ["# " + lists[id].title, "",
-    ...lists[id].rows.map(c => `- **${c.name}**: ${c.headline}. ${c.control ? "Date" : "Fully post-quantum"}: ${date(c)}. ${c.control ? "Status" : "User signatures"}: ${label(c, c.status)}. ${c.control ? `Covers: ${sentence(c.protects)}. ` : ""}${c.control ? "Now" : "Latest"}: ${c.now} ${c.next ? `Next: ${c.next}${c.next.endsWith(".") ? "" : "."} ` : ""}${c.missing ? `Full security: ${c.missing} ` : ""}${c.control ? `Who can stop it: ${sentence(c.control)}. ` : ""}${c.links.map(l => l.url).join(" , ")}`), "",
+    ...lists[id].rows.map(c => `- **${c.name}**: ${c.headline}. ${c.control ? "Date" : "Fully post-quantum"}: ${date(c)}. ${c.control ? "Status" : "User signatures"}: ${label(c, c.status)}. ${c.control ? `Covers: ${sentence(c.protects)}. ` : ""}${c.control ? "Now" : "Latest"}: ${c.now} ${c.next ? `Next: ${c.next}${c.next.endsWith(".") ? "" : "."} ` : ""}${c.missing ? `Full security: ${c.missing} ` : ""}${c.assets ? `Assets: ${c.assets.label}. ${c.assets.text} ` : ""}${c.control ? `Who can stop it: ${sentence(c.control)}. ` : ""}${c.links.map(l => l.url).join(" , ")}`), "",
     ...(id === "infrastructure" ? ["My view: " + document.querySelector(".view p").textContent, ""] : []),
     document.querySelector("footer .made").textContent, "Checked " + day(lists[id].checked) + "."].join("\n");
   window.PQ = { md, day };   // used by tools/prerender.py to write the Markdown and JSON copies
